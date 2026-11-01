@@ -1,0 +1,38 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+*.log
+.env
+.env.*
+!.env.example
+# Demo build switch only (VITE_API_MOCKS=true); no secrets.
+!.env.demo
+# Live-API development switch only; no secrets.
+!.env.live
+.DS_Store
+.expo/
+web-build/
+*.tsbuildinfo
+test-results/
+playwright-report/
+apps/web/dist-demo/
+
+# Prisma client, generated from apps/api/prisma/schema.prisma (pnpm db:generate)
+apps/api/src/generated/
+
+# Uploaded files in local development (product photos)
+apps/api/storage/
+
+# The AI service (Python)
+apps/ai/.venv/
+__pycache__/
+.pytest_cache/
+
+# Laptop moves: the project zip and the database dump hold real data and secrets
+dms-*.zip
+dms-db-*.sql
+backups/
+
+# Third-party reference material, not ours to publish
+docs/reference/*.pdf
