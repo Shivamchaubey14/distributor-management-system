@@ -1,0 +1,9 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# Packages allowed to run install scripts (pnpm 10 blocks them by default).
+# Prisma downloads its migration engine on install.
+onlyBuiltDependencies:
+  - '@prisma/engines'
+  - prisma
