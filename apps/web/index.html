@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2478C8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" href="/brand/shwetdhara-logo.svg" />
+    <title>Shwetdhara Distributor</title>
+    <!--
+      Opening splash (sign-in page only): the truck intro from 5 s to 10 s (portrait cut on upright phones), shown
+      before the app's code has even loaded. src/splash.ts runs it (skip,
+      fallbacks) and fades it into the app once both are done.
+    -->
+    <style>
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        /* Sky to grass, as the intro's scene, so nothing flashes before the first frame. */
+        background: linear-gradient(180deg, #cfe5f6 0%, #e6f2fb 48%, #cfe3b4 100%);
+        transition:
+          opacity 0.5s ease,
+          visibility 0.5s ease;
+      }
+      #splash.is-out {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #splash video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      /* Between the two cuts (squarish windows) show the whole frame. */
+      @media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 4/3) {
+        #splash video {
+          object-fit: contain;
+        }
+      }
+      #splash .splash-logo {
+        display: none;
+        width: min(300px, 64vw);
+        height: auto;
+      }
+      #splash.is-still {
+        background: #fff8f3;
+      }
+      #splash.is-still video {
+        display: none;
+      }
+      #splash.is-still .splash-logo {
+        display: block;
+      }
+      #splash .splash-skip {
+        position: absolute;
+        right: max(16px, env(safe-area-inset-right));
+        bottom: max(16px, env(safe-area-inset-bottom));
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid rgba(28, 25, 23, 0.12);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        color: #1c1917;
+        font:
+          600 14px/1 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        box-shadow: 0 4px 16px rgba(28, 25, 23, 0.12);
+      }
+      #splash.is-ready .splash-skip {
+        opacity: 1;
+      }
+      #splash.is-still .splash-skip {
+        display: none;
+      }
+      #splash .splash-skip:hover {
+        background: #fff;
+      }
+      #splash .splash-skip:focus-visible {
+        outline: 3px solid #ef6a17;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="splash" role="status" aria-live="polite">
+      <video
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback
+        aria-hidden="true"
+      ></video>
+      <script>
+        // The intro belongs to the sign-in page only: on /login it plays at once; on / it
+        // waits for main.tsx to learn whether someone is signed in (signed out means
+        // sign-in, so it plays); on every other page it never appears.
+        // Upright phones get the portrait cut, wider screens the landscape one; 5 s to 10 s.
+        (function () {
+          var v = document.currentScript.previousElementSibling;
+          var el = v.parentElement;
+          var tall = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
+          var start = function () {
+            v.src =
+              '/brand/intro/shwetdhara-truck-intro' + (tall ? '-portrait' : '') + '.mp4#t=5,10';
+          };
+          var path = location.pathname.replace(/\/+$/, '') || '/';
+          if (path === '/login') {
+            el.setAttribute('data-mode', 'play');
+            start();
+          } else if (path === '/') {
+            el.setAttribute('data-mode', 'decide');
+            window.__dmsStartSplash = start;
+          } else {
+            el.setAttribute('data-mode', 'off');
+            el.style.display = 'none';
+          }
+        })();
+      </script>
+      <img class="splash-logo" src="/brand/shwetdhara-logo.svg" alt="Shwetdhara" />
+      <button type="button" class="splash-skip"></button>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

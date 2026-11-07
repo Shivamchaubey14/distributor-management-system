@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+@import '@dms/design-tokens/theme.css';
+
+/* Fonts (chosen by the business): Nunito for English body text, Outfit for
+   English headings, Tiro Devanagari Hindi for Hindi. Only Tiro's Devanagari
+   subset is loaded, so English always uses the Latin fonts and the Hindi file
+   downloads only when Devanagari text is on the page. The stacks themselves
+   come from @dms/design-tokens (--font-sans, --font-display). */
+@import '@fontsource-variable/nunito/wght.css';
+@import '@fontsource-variable/outfit/wght.css';
+@import '@fontsource/tiro-devanagari-hindi/devanagari-400.css';
+/* Quicksand for the sign-in headline only (asked for by the business, 23 Nov 2026). */
+@import '@fontsource-variable/quicksand/wght.css';
+
+@theme {
+  --font-quicksand: 'Quicksand Variable', 'Quicksand', var(--font-display);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  /* Headings and the heading-sized type styles use the display font. */
+  h1,
+  h2,
+  h3,
+  .text-display,
+  .text-title,
+  .text-heading,
+  .text-subheading {
+    font-family: var(--font-display);
+  }
+
+  :lang(hi) body {
+    line-height: 1.45rem;
+  }
+
+  /* Saffron focus: a white gap and a brand-orange ring. */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Motion (src/lib/motion.ts). Opening animations of dialogs and the drawer run
+ * in GSAP; closing ones run here because Radix waits for a CSS animation to
+ * end before it unmounts a closed panel. Menus and overlays are CSS both ways
+ * (short and frequent). The reduced-motion rule above shortens all of these.
+ */
+@keyframes dms-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dms-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes dms-panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+@keyframes dms-drawer-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes dms-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes dms-menu-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.motion-overlay[data-state='open'] {
+  animation: dms-fade-in 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.motion-overlay[data-state='closed'] {
+  animation: dms-fade-out 160ms ease-in forwards;
+}
+.motion-panel[data-state='closed'] {
+  animation: dms-panel-out 150ms ease-in forwards;
+}
+.motion-drawer[data-state='closed'] {
+  animation: dms-drawer-out 200ms ease-in forwards;
+}
+.motion-menu {
+  transform-origin: var(
+    --radix-select-content-transform-origin,
+    var(
+      --radix-dropdown-menu-content-transform-origin,
+      var(--radix-popover-content-transform-origin, top)
+    )
+  );
+}
+.motion-menu[data-state='open'] {
+  animation: dms-menu-in 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+.motion-menu[data-state='closed'] {
+  animation: dms-menu-out 120ms ease-in forwards;
+}
+
+/* The assistant writing its answer: a blinking caret, and blocks that rise in when the reply is complete. */
+@keyframes dms-caret {
+  50% {
+    opacity: 0;
+  }
+}
+.motion-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  background: var(--color-primary);
+  animation: dms-caret 1s steps(1) infinite;
+}
+@keyframes dms-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.motion-rise {
+  animation: dms-rise-in 320ms cubic-bezier(0.2, 0, 0, 1) both;
+}
