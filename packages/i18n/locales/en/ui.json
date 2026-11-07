@@ -1,0 +1,96 @@
+{
+  "stepper": {
+    "increase": "Increase quantity of {{name}}",
+    "decrease": "Decrease quantity of {{name}}",
+    "quantity": "Quantity of {{name}}"
+  },
+  "table": {
+    "noRows": "No records match these filters",
+    "sortAsc": "Sort ascending",
+    "sortDesc": "Sort descending",
+    "rowActions": "Row actions",
+    "columns": "Columns",
+    "density": "Compact rows"
+  },
+  "filter": {
+    "searchPlaceholder": "Search…",
+    "activeFilters": "Active filters",
+    "removeFilter": "Remove filter {{name}}"
+  },
+  "cart": {
+    "summary_one": "View cart ({{count}} item)",
+    "summary_other": "View cart ({{count}} items)",
+    "total": "Total {{amount}}"
+  },
+  "cycleCard": {
+    "submittedOfExpected": "{{submitted}}/{{expected}} orders",
+    "placeOrder": "Place order",
+    "viewOrder": "View order",
+    "deliveryOn": "Delivery {{date}}",
+    "paymentPending": "Payment pending",
+    "payToPlace": "Pay to place order"
+  },
+  "product": {
+    "unavailable": "Unavailable",
+    "mrp": "MRP {{amount}}",
+    "minQty": "Min {{min}}",
+    "multipleOf": "In multiples of {{multiple}}",
+    "add": "Add to cart",
+    "addLabel": "Add {{name}} to cart",
+    "perCrate": "{{n}} per crate"
+  },
+  "offline": {
+    "pendingSync_one": "{{count}} item waiting to sync",
+    "pendingSync_other": "{{count}} items waiting to sync"
+  },
+  "empty": {
+    "retailers": "No retailers yet",
+    "retailersHint": "Add the shops you supply to track crates and contacts.",
+    "addRetailer": "Add retailer"
+  },
+  "toast": {
+    "orderSaved": "Order saved",
+    "productRemoved": "{{name}} removed"
+  },
+  "notifications": "Notifications",
+  "openMenu": "Open menu",
+  "required": "Required",
+  "datePicker": {
+    "choose": "Choose a date",
+    "dialog": "Choose a date",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "tomorrow": "Tomorrow"
+  },
+  "combobox": {
+    "choose": "Choose…",
+    "search": "Type to search",
+    "empty": "Nothing matches"
+  },
+  "crateQty": {
+    "crates": "Crates ({{n}} each)",
+    "pieces": "Loose pieces",
+    "moreCrates": "One more crate of {{name}}",
+    "fewerCrates": "One crate less of {{name}}",
+    "cratesOf": "Crates of {{name}}",
+    "morePieces": "One more piece of {{name}}",
+    "fewerPieces": "One piece less of {{name}}",
+    "piecesOf": "Loose pieces of {{name}}",
+    "total_one": "Total {{count}} piece",
+    "total_other": "Total {{count}} pieces",
+    "crateCount_one": "{{count}} crate",
+    "crateCount_other": "{{count}} crates",
+    "pieceCount_one": "{{count}} pc",
+    "pieceCount_other": "{{count}} pcs"
+  },
+  "clock": {
+    "label": "Clock set to {{time}}",
+    "hourHand": "Hour hand",
+    "minuteHand": "Minute hand",
+    "half": "Morning or afternoon",
+    "AM": "AM",
+    "PM": "PM",
+    "hint": "Drag the hands, or use the arrow keys"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "appName": "Shwetdhara Distributor",
+  "tagline": "Fresh every morning",
+  "brand": {
+    "name": "Shwetdhara",
+    "product": "Distributor"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "hi": "हिन्दी",
+    "choose": "Choose your language"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "submit": "Submit",
+    "edit": "Edit",
+    "delete": "Delete",
+    "remove": "Remove",
+    "add": "Add",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "retry": "Try again",
+    "search": "Search",
+    "filter": "Filter",
+    "clearAll": "Clear all",
+    "apply": "Apply",
+    "export": "Export",
+    "download": "Download",
+    "view": "View",
+    "close": "Close",
+    "call": "Call",
+    "undo": "Undo",
+    "logout": "Log out"
+  },
+  "states": {
+    "loading": "Loading…",
+    "empty": "Nothing here yet",
+    "error": "Something went wrong",
+    "errorHint": "Please check your connection and try again.",
+    "offline": "You are offline",
+    "offlineWithQueue_one": "Offline · {{count}} item waiting to sync",
+    "offlineWithQueue_other": "Offline · {{count}} items waiting to sync",
+    "lastUpdated": "Last updated {{time}}",
+    "saved": "Saved",
+    "noResults": "No results for “{{query}}”"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive",
+    "pending": "Pending",
+    "verified": "Verified",
+    "rejected": "Rejected",
+    "expired": "Expired"
+  },
+  "cycle": {
+    "AM": "Morning (AM)",
+    "PM": "Evening (PM)"
+  },
+  "units": {
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "crates_one": "{{count}} crate",
+    "crates_other": "{{count}} crates"
+  },
+  "time": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "cutoffIn": "Cutoff in {{duration}}",
+    "cutoffAt": "Order by {{time}}",
+    "cutoffPassed": "Ordering closed",
+    "opensIn": "Opens in {{duration}}"
+  },
+  "pagination": {
+    "showing": "Showing {{from}}–{{to}} of {{total}}",
+    "previous": "Previous",
+    "next": "Next",
+    "perPage": "Rows per page"
+  },
+  "confirmDialog": {
+    "title": "Are you sure?",
+    "irreversible": "This cannot be undone."
+  },
+  "splash": {
+    "skip": "Skip intro",
+    "label": "Shwetdhara is opening"
+  },
+  "signature": {
+    "hint": "Sign inside the box. Clear to start again.",
+    "clear": "Clear"
+  }
+}

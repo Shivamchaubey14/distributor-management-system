@@ -1,0 +1,31 @@
+{
+  "menu": "Menu",
+  "userMenu": "Account menu for {{name}}",
+  "backHome": "Go to home",
+  "roles": {
+    "SUPER_ADMIN": "Super admin",
+    "ADMIN": "Administrator",
+    "OPS_STAFF": "Operations",
+    "REPORTING": "Reporting",
+    "DISTRIBUTOR": "Distributor",
+    "DISPATCHER": "Dispatcher"
+  },
+  "planned": {
+    "title": "This screen is on its way",
+    "body": "It is built in milestone {{milestone}} ({{step}}). The menu and permissions are already in place.",
+    "milestones": {
+      "m2_3": "admin dashboard, catalogue and masters",
+      "m2_4": "distributors, retailers, users and settings",
+      "m2_5": "ordering, order management and crates",
+      "m2_6": "reports and analytics"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you opened does not exist or has moved."
+  },
+  "forbidden": {
+    "title": "You don't have access",
+    "body": "Your access does not include this screen. Ask an administrator if you need it."
+  }
+}

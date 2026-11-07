@@ -1,0 +1,96 @@
+{
+  "stepper": {
+    "increase": "{{name}} की मात्रा बढ़ाएँ",
+    "decrease": "{{name}} की मात्रा घटाएँ",
+    "quantity": "{{name}} की मात्रा"
+  },
+  "table": {
+    "noRows": "इन फ़िल्टर से कोई रिकॉर्ड नहीं मिला",
+    "sortAsc": "बढ़ते क्रम में लगाएँ",
+    "sortDesc": "घटते क्रम में लगाएँ",
+    "rowActions": "पंक्ति के विकल्प",
+    "columns": "कॉलम",
+    "density": "छोटी पंक्तियाँ"
+  },
+  "filter": {
+    "searchPlaceholder": "खोजें…",
+    "activeFilters": "लागू फ़िल्टर",
+    "removeFilter": "फ़िल्टर {{name}} हटाएँ"
+  },
+  "cart": {
+    "summary_one": "कार्ट देखें ({{count}} उत्पाद)",
+    "summary_other": "कार्ट देखें ({{count}} उत्पाद)",
+    "total": "कुल {{amount}}"
+  },
+  "cycleCard": {
+    "submittedOfExpected": "{{submitted}}/{{expected}} ऑर्डर",
+    "placeOrder": "ऑर्डर दें",
+    "viewOrder": "ऑर्डर देखें",
+    "deliveryOn": "डिलीवरी {{date}}",
+    "paymentPending": "भुगतान बाकी",
+    "payToPlace": "भुगतान कर ऑर्डर दें"
+  },
+  "product": {
+    "unavailable": "उपलब्ध नहीं",
+    "mrp": "एमआरपी {{amount}}",
+    "minQty": "कम से कम {{min}}",
+    "multipleOf": "{{multiple}} के गुणकों में",
+    "add": "कार्ट में जोड़ें",
+    "addLabel": "{{name}} कार्ट में जोड़ें",
+    "perCrate": "{{n}} प्रति क्रेट"
+  },
+  "offline": {
+    "pendingSync_one": "{{count}} आइटम सिंक होना बाकी है",
+    "pendingSync_other": "{{count}} आइटम सिंक होने बाकी हैं"
+  },
+  "empty": {
+    "retailers": "अभी कोई रिटेलर नहीं",
+    "retailersHint": "क्रेट और संपर्क का हिसाब रखने के लिए अपनी दुकानें जोड़ें।",
+    "addRetailer": "रिटेलर जोड़ें"
+  },
+  "toast": {
+    "orderSaved": "ऑर्डर सेव हो गया",
+    "productRemoved": "{{name}} हटा दिया गया"
+  },
+  "notifications": "सूचनाएँ",
+  "openMenu": "मेन्यू खोलें",
+  "required": "ज़रूरी",
+  "datePicker": {
+    "choose": "तारीख चुनें",
+    "dialog": "तारीख चुनें",
+    "previousMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "today": "आज",
+    "tomorrow": "कल"
+  },
+  "combobox": {
+    "choose": "चुनें…",
+    "search": "खोजने के लिए लिखें",
+    "empty": "कुछ नहीं मिला"
+  },
+  "crateQty": {
+    "crates": "क्रेट ({{n}} प्रति क्रेट)",
+    "pieces": "खुले पीस",
+    "moreCrates": "{{name}} का एक क्रेट और",
+    "fewerCrates": "{{name}} का एक क्रेट कम",
+    "cratesOf": "{{name}} के क्रेट",
+    "morePieces": "{{name}} का एक पीस और",
+    "fewerPieces": "{{name}} का एक पीस कम",
+    "piecesOf": "{{name}} के खुले पीस",
+    "total_one": "कुल {{count}} पीस",
+    "total_other": "कुल {{count}} पीस",
+    "crateCount_one": "{{count}} क्रेट",
+    "crateCount_other": "{{count}} क्रेट",
+    "pieceCount_one": "{{count}} पीस",
+    "pieceCount_other": "{{count}} पीस"
+  },
+  "clock": {
+    "label": "घड़ी {{time}} पर सेट है",
+    "hourHand": "घंटे की सुई",
+    "minuteHand": "मिनट की सुई",
+    "half": "सुबह या दोपहर बाद",
+    "AM": "पूर्वाह्न",
+    "PM": "अपराह्न",
+    "hint": "सुइयों को खींचें, या तीर वाली कुंजियाँ दबाएँ"
+  }
+}

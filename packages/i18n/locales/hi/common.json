@@ -1,0 +1,95 @@
+{
+  "appName": "श्वेतधारा डिस्ट्रीब्यूटर",
+  "tagline": "हर सुबह ताज़ा",
+  "brand": {
+    "name": "श्वेतधारा",
+    "product": "डिस्ट्रीब्यूटर"
+  },
+  "language": {
+    "label": "भाषा",
+    "en": "English",
+    "hi": "हिन्दी",
+    "choose": "अपनी भाषा चुनें"
+  },
+  "actions": {
+    "save": "सेव करें",
+    "cancel": "रद्द करें",
+    "confirm": "पुष्टि करें",
+    "submit": "जमा करें",
+    "edit": "बदलें",
+    "delete": "हटाएँ",
+    "remove": "हटाएँ",
+    "add": "जोड़ें",
+    "back": "वापस",
+    "next": "आगे",
+    "done": "हो गया",
+    "retry": "फिर से कोशिश करें",
+    "search": "खोजें",
+    "filter": "फ़िल्टर",
+    "clearAll": "सब हटाएँ",
+    "apply": "लागू करें",
+    "export": "एक्सपोर्ट",
+    "download": "डाउनलोड",
+    "view": "देखें",
+    "close": "बंद करें",
+    "call": "कॉल करें",
+    "undo": "वापस लें",
+    "logout": "लॉग आउट"
+  },
+  "states": {
+    "loading": "लोड हो रहा है…",
+    "empty": "अभी यहाँ कुछ नहीं है",
+    "error": "कुछ गड़बड़ हो गई",
+    "errorHint": "कृपया अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
+    "offline": "आप ऑफ़लाइन हैं",
+    "offlineWithQueue_one": "ऑफ़लाइन · {{count}} आइटम सिंक होना बाकी है",
+    "offlineWithQueue_other": "ऑफ़लाइन · {{count}} आइटम सिंक होने बाकी हैं",
+    "lastUpdated": "आख़िरी अपडेट {{time}}",
+    "saved": "सेव हो गया",
+    "noResults": "“{{query}}” के लिए कोई नतीजा नहीं"
+  },
+  "status": {
+    "active": "सक्रिय",
+    "inactive": "निष्क्रिय",
+    "pending": "बाकी",
+    "verified": "सत्यापित",
+    "rejected": "अस्वीकृत",
+    "expired": "समय सीमा समाप्त"
+  },
+  "cycle": {
+    "AM": "सुबह (AM)",
+    "PM": "शाम (PM)"
+  },
+  "units": {
+    "items_one": "{{count}} आइटम",
+    "items_other": "{{count}} आइटम",
+    "crates_one": "{{count}} क्रेट",
+    "crates_other": "{{count}} क्रेट"
+  },
+  "time": {
+    "today": "आज",
+    "tomorrow": "कल",
+    "cutoffIn": "कटऑफ़ में {{duration}} बाकी",
+    "cutoffAt": "{{time}} तक ऑर्डर करें",
+    "cutoffPassed": "ऑर्डर बंद हो गए",
+    "opensIn": "{{duration}} में खुलेगा"
+  },
+  "pagination": {
+    "showing": "{{total}} में से {{from}}–{{to}}",
+    "previous": "पिछला",
+    "next": "अगला",
+    "perPage": "प्रति पेज पंक्तियाँ"
+  },
+  "confirmDialog": {
+    "title": "क्या आप पक्का करना चाहते हैं?",
+    "irreversible": "इसे वापस नहीं किया जा सकता।"
+  },
+  "splash": {
+    "skip": "इंट्रो छोड़ें",
+    "label": "श्वेतधारा खुल रहा है"
+  },
+  "signature": {
+    "hint": "बॉक्स के अंदर हस्ताक्षर करें। दोबारा करने के लिए मिटाएँ।",
+    "clear": "मिटाएँ"
+  }
+}

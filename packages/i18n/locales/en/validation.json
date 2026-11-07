@@ -1,0 +1,81 @@
+{
+  "required": "This field is required",
+  "invalid": "Please check this value",
+  "mobile": "Enter a valid 10-digit mobile number",
+  "otp": "Enter the 6-digit code",
+  "pin": "Enter a 4-digit PIN",
+  "date": "Enter a valid date",
+  "time": "Enter a valid time (HH:MM)",
+  "money": "Enter a valid amount",
+  "tooLong": "This is too long",
+  "email": "Enter a valid email address",
+  "pan": "Enter a valid PAN (e.g. ABCDE1234F)",
+  "gstin": "Enter a valid GSTIN",
+  "ifsc": "Enter a valid IFSC code",
+  "pincode": "Enter a valid 6-digit PIN code",
+  "code": "Use capital letters, numbers, - or _",
+  "sku": "Use capital letters, numbers, - or _",
+  "hsn": "Enter a 4 to 8 digit HSN code",
+  "packSize": "Enter a valid pack size",
+  "taxRate": "Enter a valid GST rate",
+  "colour": "Enter a colour like #2478C8",
+  "accountNumber": "Enter a 9 to 18 digit account number",
+  "accountNumberMismatch": "Account numbers do not match",
+  "acceptTerms": "Please accept the terms to continue",
+  "crateTypeWithUnits": "Set both the crate type and units per crate, or neither",
+  "priceScopeRef": "Choose a route or distributor for this price level",
+  "password": {
+    "length": "Use at least 10 characters",
+    "letter": "Include at least one letter",
+    "digit": "Include at least one number",
+    "mismatch": "Passwords do not match"
+  },
+  "quantity": {
+    "integer": "Enter a whole number greater than 0",
+    "min": "Minimum quantity is {{min}}",
+    "multiple": "Order in multiples of {{multiple}}",
+    "max": "Quantity cannot exceed {{max}}",
+    "delivered": "Delivered cannot be more than ordered"
+  },
+  "order": {
+    "noLines": "Add at least one product",
+    "duplicateProduct": "A product appears twice in this order"
+  },
+  "crates": {
+    "noLines": "Add at least one crate",
+    "duplicateType": "A crate type appears twice",
+    "zeroDelta": "Adjustment cannot be zero"
+  },
+  "route": {
+    "required": "Choose a route",
+    "primary": "Choose the primary route from the selected ones",
+    "hasRetailers": "{{count}} retailers are in a route you removed. Move them first.",
+    "one": "A distributor is on one route only"
+  },
+  "role": {
+    "required": "Assign at least one role",
+    "selfLockout": "You cannot remove your own permission to manage users",
+    "permission": "Choose at least one permission"
+  },
+  "duplicate": "This is already in use",
+  "pastDate": "Choose today or a later date",
+  "maxImages": "A product can have at most {{max}} images",
+  "importTemplate": "This file does not match the price template. Download the template and try again.",
+  "sameDistributor": "Choose a different distributor",
+  "version": "Use a version like 1.4.0",
+  "futureDate": "Choose today or an earlier date",
+  "dateRange": "The end date must be on or after the start date",
+  "amountPositive": "Enter an amount greater than 0",
+  "uploadTemplate": "This file does not match the template for this master. Download the template and try again.",
+  "afterCutoff": "Choose a time after the cutoff and after now",
+  "beforeDelivery": "Choose a time before the delivery day begins",
+  "vehicleNo": "Enter a vehicle number like UP32MN1280",
+  "grnEmpty": "Enter the crates received for at least one product",
+  "pages": {
+    "self": "You cannot change your own sidebar pages. Ask another admin.",
+    "none": "Choose at least one page."
+  },
+  "slipEmpty": "Put at least one product on this vehicle",
+  "slipExceeds": "Only {{left}} left to load for this product",
+  "belowSlips": "{{count}} are already on dispatch slips; cancel a slip first"
+}
