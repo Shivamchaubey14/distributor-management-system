@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" width="84" height="84" role="img" aria-label="Shwetdhara">
+<g transform="translate(0 0) scale(1.0)">
+  <rect width="84" height="84" rx="22" fill="#EF6A17"/>
+  <path d="M19 46A23 23 0 0 1 65 46H54.5A12.5 12.5 0 0 0 29.5 46Z" fill="#FFFFFF"/>
+  <path d="M42 35.5C42 35.5 48.5 43.2 48.5 49.5A6.5 6.5 0 0 1 35.5 49.5C35.5 43.2 42 35.5 42 35.5Z" fill="#FFDCC2"/>
+  <path d="M20.5 61.5Q42 68.5 63.5 61.5" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+</svg>

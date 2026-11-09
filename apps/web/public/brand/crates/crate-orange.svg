@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" role="img" aria-label="Milk crate">
+  <!-- Plain plastic milk crate, drawn for the app; no third-party branding. -->
+  <ellipse cx="100" cy="113" rx="86" ry="5" fill="#000" opacity="0.08"/>
+  <!-- back rim, seen through the open top -->
+  <path d="M30 20 L170 20 L178 30 L22 30 Z" fill="#A85C05"/>
+  <!-- inner divider -->
+  <rect x="97" y="21" width="6" height="12" rx="1.5" fill="#A85C05" opacity="0.7"/>
+  <!-- body -->
+  <path d="M16 30 L184 30 L178 106 Q177 110 173 110 L27 110 Q23 110 22 106 Z" fill="#D97706"/>
+  <!-- top lip -->
+  <rect x="12" y="28" width="176" height="12" rx="4" fill="#F0962A"/>
+  <rect x="12" y="38" width="176" height="3" fill="#A85C05" opacity="0.35"/>
+  <!-- handle slots -->
+  <rect x="46" y="31" width="26" height="6" rx="3" fill="#A85C05"/>
+  <rect x="128" y="31" width="26" height="6" rx="3" fill="#A85C05"/>
+  <!-- vertical ribs -->
+  <g fill="#A85C05" opacity="0.45">
+    <rect x="34" y="44" width="5" height="62" rx="2"/>
+    <rect x="97" y="44" width="6" height="62" rx="2"/>
+    <rect x="161" y="44" width="5" height="62" rx="2"/>
+  </g>
+  <!-- side vent slots -->
+  <g fill="#A85C05">
+    <rect x="50" y="50" width="30" height="7" rx="3.5"/>
+    <rect x="120" y="50" width="30" height="7" rx="3.5"/>
+  </g>
+  <!-- plain label panel -->
+  <rect x="52" y="66" width="96" height="30" rx="6" fill="#fff" opacity="0.18"/>
+  <!-- bottom band -->
+  <rect x="22" y="100" width="156" height="4" rx="2" fill="#A85C05" opacity="0.4"/>
+  <!-- highlight -->
+  <path d="M18 42 L182 42 L181 47 L19 47 Z" fill="#fff" opacity="0.12"/>
+</svg>
