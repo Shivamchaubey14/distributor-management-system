@@ -1,0 +1,74 @@
+{
+  "title": "Component catalogue",
+  "subtitle": "Every building block of the Shwetdhara Distributor web app, in English and Hindi. Use it to review look, wording and behaviour before screens are assembled.",
+  "sections": {
+    "colours": "Colours",
+    "typography": "Typography",
+    "buttons": "Buttons",
+    "forms": "Form fields",
+    "badges": "Status badges",
+    "stats": "Dashboard cards",
+    "catalogue": "Catalogue and cart",
+    "table": "Data table",
+    "feedback": "Empty, error and offline states",
+    "overlays": "Dialogs and menus"
+  },
+  "type": {
+    "display": "₹2,410.00",
+    "title": "Today's orders",
+    "heading": "Order status",
+    "subheading": "Full Cream Milk 1 L",
+    "body": "Orders for tomorrow's morning delivery close at 3:30 pm today.",
+    "label": "Delivery date",
+    "caption": "Prices include GST"
+  },
+  "buttons": {
+    "primary": "Place order",
+    "secondary": "Repeat last order",
+    "outline": "Save draft",
+    "ghost": "View all",
+    "destructive": "Cancel order",
+    "loading": "Placing order…",
+    "disabled": "Ordering closed"
+  },
+  "form": {
+    "mobile": "Mobile number",
+    "mobileHelper": "We will send a 6-digit code to this number",
+    "shopName": "Shop name",
+    "route": "Route",
+    "chooseRoute": "Choose route",
+    "notes": "Notes (optional)",
+    "notesPlaceholder": "Add any notes here…",
+    "remember": "Remind me before the cutoff",
+    "active": "Active"
+  },
+  "stats": {
+    "totalRetailers": "Total retailers",
+    "activeRetailers": "Active",
+    "inactiveRetailers": "Inactive",
+    "missingLocation": "Location missing",
+    "orderValue": "Order value today"
+  },
+  "table": {
+    "title": "Recent orders",
+    "orderNumber": "Order no.",
+    "distributor": "Distributor",
+    "cycle": "Cycle",
+    "date": "Delivery",
+    "value": "Value",
+    "status": "Status",
+    "searchPlaceholder": "Search order number"
+  },
+  "overlays": {
+    "openConfirm": "Cancel an order…",
+    "confirmTitle": "Cancel order {{number}}?",
+    "confirmBody": "The order will be withdrawn and the delivery slot freed. You can place a new order until the cutoff.",
+    "keep": "Keep order",
+    "openMenu": "More actions",
+    "duplicate": "Repeat this order",
+    "print": "Print",
+    "showToast": "Show a toast"
+  },
+  "previewLanguage": "Preview language",
+  "sampleError": "Couldn't load retailers"
+}
