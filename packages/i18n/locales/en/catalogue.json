@@ -1,0 +1,180 @@
+{
+  "products": {
+    "title": "Products",
+    "description": "Everything distributors can order. Names appear in the distributor's language, falling back to English.",
+    "add": "Add product",
+    "create": "Create product",
+    "backToList": "All products",
+    "formHint": "Fields marked * are required. Prices are set on the Prices page.",
+    "searchPlaceholder": "Search by name or SKU…",
+    "allCategories": "All categories",
+    "availability": "Availability",
+    "anyAvailability": "Any availability",
+    "available": "Available",
+    "unavailable": "Unavailable",
+    "noPrice": "No price",
+    "minQty": "Min {{n}}",
+    "multipleOf": "Multiples of {{n}}",
+    "reload": "Reload",
+    "deactivateBody": "Distributors will no longer see it. Past orders are not affected.",
+    "columns": {
+      "product": "Product",
+      "sku": "SKU",
+      "category": "Category",
+      "basePrice": "Base price",
+      "ordering": "Ordering"
+    },
+    "sections": {
+      "basics": "Basic details",
+      "pack": "Pack",
+      "packHint": "How the product is sold, e.g. 500 ML pouch.",
+      "ordering": "Ordering rules",
+      "orderingHint": "Checked in the app and again by the server when an order is placed.",
+      "availability": "Availability"
+    },
+    "fields": {
+      "sku": "SKU",
+      "descriptionEn": "Description (English)",
+      "descriptionHi": "Description (Hindi)",
+      "packSize": "Pack size",
+      "uom": "Unit",
+      "packType": "Pack type",
+      "packTypeExample": "Pouch, cup, tin…",
+      "hsn": "HSN code",
+      "minOrderQty": "Minimum quantity",
+      "orderMultiple": "Order in multiples of",
+      "orderMultipleHelper": "Use the crate capacity to order whole crates; 1 for any quantity",
+      "crateType": "Crate type",
+      "noCrate": "No crate",
+      "unitsPerCrate": "Units per crate",
+      "unitsPerCrateHelper": "Set together with the crate type",
+      "litresPerCrate": "Litres per crate",
+      "litresPerCrateHelper": "Litres (or kg) in a full crate, for the dispatch sheet",
+      "isActive": "Active",
+      "isActiveHelper": "Inactive products are hidden from distributors",
+      "isAvailable": "Available to order",
+      "isAvailableHelper": "Turn off for a temporary shortage; distributors see it greyed out",
+      "reasonEn": "Reason shown to distributors (English)",
+      "reasonHi": "Reason shown to distributors (Hindi)"
+    },
+    "actions": {
+      "markUnavailable": "Mark unavailable",
+      "markAvailable": "Mark available"
+    },
+    "unavailableDialog": {
+      "title": "Mark {{name}} unavailable?",
+      "body": "Distributors will see it greyed out with this reason and cannot add it to orders.",
+      "example": "e.g. Supply paused this week"
+    },
+    "images": {
+      "title": "Images",
+      "hint": "Up to {{max}} images, JPEG, PNG or WebP, 2 MB each. The main image is shown in the app.",
+      "saveFirst": "Save the product first, then add images.",
+      "add": "Add images",
+      "full": "{{max}} images added (maximum)",
+      "uploaded": "Images uploaded",
+      "primary": "Main",
+      "alt": "Product image {{n}}",
+      "makePrimary": "Make image {{n}} the main image",
+      "remove": "Remove image {{n}}"
+    },
+    "toast": {
+      "saved": "{{name}} saved",
+      "updated": "{{name}} updated"
+    }
+  },
+  "prices": {
+    "title": "Prices",
+    "description": "Prices per piece, GST inclusive: what distributors pay, what they sell to retailers at, and our purchase cost. The most specific level wins: distributor, then route, then base.",
+    "add": "Add price",
+    "addHint": "The new price starts at midnight on the chosen date. The previous price at the same level ends then.",
+    "save": "Save price",
+    "searchPlaceholder": "Search by product, SKU or code…",
+    "allLevels": "All levels",
+    "route": "Route",
+    "distributor": "Distributor",
+    "gstInclusive": "GST inclusive",
+    "effectiveHelper": "Today or later. Past prices cannot be changed.",
+    "fromShort": "From",
+    "tabs": {
+      "current": "Current prices",
+      "history": "History and scheduled"
+    },
+    "columns": {
+      "product": "Product",
+      "level": "Level",
+      "price": "Distributor price",
+      "mrp": "MRP",
+      "gst": "GST %",
+      "effectiveFrom": "Effective from",
+      "effectiveTo": "Ended",
+      "state": "State",
+      "createdBy": "Added by",
+      "retail": "Retail price",
+      "purchase": "Purchase price"
+    },
+    "scope": {
+      "BASE": "Base",
+      "ROUTE": "Route",
+      "DISTRIBUTOR": "Distributor"
+    },
+    "scopeHelp": {
+      "BASE": "Applies to everyone without a more specific price",
+      "ROUTE": "Applies to all distributors ordering for one route",
+      "DISTRIBUTOR": "Applies to one distributor only"
+    },
+    "state": {
+      "current": "Current",
+      "scheduled": "Scheduled",
+      "ended": "Ended"
+    },
+    "toast": {
+      "added": "Price added for {{name}}"
+    },
+    "import": {
+      "open": "Import from Excel",
+      "title": "Import prices from Excel",
+      "hint": "Change many prices at once. You will see every change before anything is saved.",
+      "previewHint": "Check the changes below. They take effect at midnight on {{date}}.",
+      "step1": "1. Download the template",
+      "step1Hint": "It lists every active product with its current base price. Edit the Price column. For route or distributor prices, add rows with ROUTE or DISTRIBUTOR in the Scope column and the code in Scope code.",
+      "template": "Download template",
+      "step2": "2. Choose when the prices start",
+      "step3": "3. Upload the filled-in file",
+      "choose": "Choose an .xlsx file",
+      "fileRule": "Excel (.xlsx), up to 5 MB",
+      "check": "Check file",
+      "validCount_one": "{{count}} price ready",
+      "validCount_other": "{{count}} prices ready",
+      "errorCount_one": "{{count}} row has errors",
+      "errorCount_other": "{{count}} rows have errors",
+      "errorsOnly": "Show rows with errors only",
+      "row": "Row",
+      "old": "Current",
+      "new": "New",
+      "change": "Change",
+      "newPrice": "New",
+      "noRows": "No rows to show",
+      "skipWarning_one": "{{count}} row with errors will be skipped. Fix it in the file and upload again to include it.",
+      "skipWarning_other": "{{count}} rows with errors will be skipped. Fix them in the file and upload again to include them.",
+      "uploadAgain": "Upload a different file",
+      "apply_one": "Apply {{count}} price",
+      "apply_other": "Apply {{count}} prices",
+      "applied_one": "{{count}} price saved",
+      "applied_other": "{{count}} prices saved",
+      "errors": {
+        "unknownSku": "No product has this SKU",
+        "scope": "Scope must be BASE, ROUTE or DISTRIBUTOR",
+        "codeForBase": "Leave Scope code empty for base prices",
+        "unknownRoute": "No route has this code",
+        "unknownDistributor": "No active distributor has this code",
+        "price": "Enter a price above 0 with up to 2 decimals",
+        "mrp": "MRP must be a number with up to 2 decimals",
+        "tax": "GST % must be a number such as 5 or 12",
+        "duplicateRow": "This product and level appear more than once in the file"
+      }
+    },
+    "retailHelper": "Shown to distributors, read-only, for selling to retailers",
+    "purchaseHelper": "Our cost. Only staff can see it."
+  }
+}
