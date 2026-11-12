@@ -1,0 +1,207 @@
+{
+  "distributorStatus": {
+    "PENDING_APPROVAL": "Awaiting approval",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "SUSPENDED": "Suspended",
+    "REJECTED": "Rejected"
+  },
+  "verification": {
+    "PENDING": "To verify",
+    "VERIFIED": "Verified",
+    "REJECTED": "Rejected",
+    "EXPIRED": "Expired",
+    "SUPERSEDED": "Replaced"
+  },
+  "distributors": {
+    "title": "Distributors",
+    "description": "Every distributor and applicant. Open one to see documents, bank details, routes and retailers.",
+    "add": "Add distributor",
+    "createHint": "For distributors onboarded by the dairy. They start active and sign in with an OTP on their mobile.",
+    "createAndActivate": "Create and activate",
+    "editTitle": "Edit {{name}}",
+    "editHint": "Changes are saved to the audit log.",
+    "searchPlaceholder": "Search by firm, owner, code, mobile or city…",
+    "allRoutes": "All routes",
+    "moreRoutes": "+{{count}} more",
+    "showRejected": "Rejected ({{count}})",
+    "notFound": "This distributor was not found",
+    "reason": "Reason: {{reason}}",
+    "openMap": "Open in maps",
+    "noLocation": "Not captured",
+    "statusReason": "Reason",
+    "statusBody": "They are signed out now and cannot order until reactivated. The reason is kept in the history.",
+    "suspendTitle": "Suspend {{name}}?",
+    "deactivateTitle": "Deactivate {{name}}?",
+    "reactivateTitle": "Reactivate {{name}}?",
+    "reactivateNote": "Note (optional)",
+    "tiles": {
+      "all": "All distributors"
+    },
+    "actions": {
+      "deactivate": "Deactivate",
+      "suspend": "Suspend",
+      "reactivate": "Reactivate"
+    },
+    "columns": {
+      "firm": "Firm",
+      "code": "Code",
+      "route": "Route",
+      "mobile": "Mobile",
+      "retailers": "Retailers",
+      "status": "Status"
+    },
+    "tabs": {
+      "overview": "Overview",
+      "documents": "Documents",
+      "bank": "Bank details",
+      "retailers": "Retailers ({{count}})",
+      "activity": "Activity"
+    },
+    "sections": {
+      "profile": "Profile",
+      "business": "Business and contact",
+      "address": "Address",
+      "route": "Delivery route"
+    },
+    "fields": {
+      "firm": "Firm name",
+      "owner": "Owner name",
+      "mobileHelper": "The distributor signs in with an OTP sent here",
+      "altMobile": "Alternate mobile",
+      "email": "Email",
+      "gstin": "GSTIN",
+      "pan": "PAN",
+      "panKeep": "Stored: {{masked}}. Leave empty to keep it.",
+      "address": "Address",
+      "address1": "Address line 1",
+      "address2": "Address line 2",
+      "locality": "Locality",
+      "city": "City",
+      "district": "District",
+      "state": "State",
+      "pincode": "PIN code",
+      "location": "Location",
+      "applied": "Applied on",
+      "approved": "Approved on",
+      "route": "Route",
+      "routeHelper": "The dispatcher sends this distributor's orders with this route. Only routes in the distributor's routes are listed.",
+      "noRoute": "No route"
+    },
+    "toast": {
+      "created": "{{name}} created with code {{code}}",
+      "saved": "{{name}} saved",
+      "status": "{{name}} is now {{status}}"
+    }
+  },
+  "registrations": {
+    "title": "Registrations",
+    "description": "New distributor applications, oldest first. Check the documents, then approve with routes or reject with a reason.",
+    "tabs": {
+      "pending": "Waiting for review",
+      "rejected": "Rejected"
+    },
+    "empty": "No applications are waiting",
+    "emptyRejected": "No rejected applications",
+    "submitted": "Submitted",
+    "review": "Review",
+    "approve": "Approve",
+    "reject": "Reject",
+    "approveTitle": "Approve {{name}}",
+    "approveBody": "Choose the route they are on. A distributor code is assigned and they can start ordering.",
+    "rejectTitle": "Reject {{name}}?",
+    "rejectBody": "The applicant sees this reason and can correct their application.",
+    "rejectReason": "Reason shown to the applicant",
+    "toast": {
+      "approved": "{{name}} approved as {{code}}",
+      "rejected": "{{name}} rejected"
+    }
+  },
+  "routes": {
+    "label": "Route",
+    "hint": "Choose the route this distributor is on.",
+    "noneYet": "Given on approval",
+    "editTitle": "Route of {{name}}",
+    "editBody": "Retailers follow the distributor's route, so the route cannot change while retailers are on it.",
+    "saved": "Route saved"
+  },
+  "documents": {
+    "empty": "No documents uploaded",
+    "number": "Number",
+    "validUntil": "Valid until",
+    "uploaded": "Uploaded",
+    "verify": "Verify",
+    "reject": "Reject",
+    "remarks": "Remarks for the distributor",
+    "rejectTitle": "Reject {{name}}?",
+    "rejectBody": "The distributor sees your remarks and can upload a new file.",
+    "toast": {
+      "verified": "{{name}} verified",
+      "rejected": "{{name}} rejected"
+    }
+  },
+  "bank": {
+    "empty": "No bank account added",
+    "holder": "Account holder",
+    "number": "Account number",
+    "ifsc": "IFSC",
+    "reveal": "Show full number",
+    "revealNote": "Viewing the full number is recorded in the audit log.",
+    "verify": "Verify account",
+    "rejectTitle": "Reject these bank details?",
+    "rejectBody": "Tell the distributor what to correct.",
+    "toast": {
+      "saved": "Bank details updated"
+    }
+  },
+  "retailers": {
+    "title": "Retailers",
+    "description": "Shops supplied by every distributor. Tap a tile to filter.",
+    "add": "Add retailer",
+    "editTitle": "Edit {{name}}",
+    "formHint": "The retailer code is generated automatically.",
+    "searchPlaceholder": "Search by shop, owner, code or mobile…",
+    "allDistributors": "All distributors",
+    "missingLocation": "Location missing",
+    "accuracy": "±{{m}} m",
+    "routeHelper": "One of the distributor's routes",
+    "mobileHelper": "Must be unique among the distributor's active retailers",
+    "locationNote": "The shop's GPS location is captured in the mobile app at the shop.",
+    "notFound": "This retailer was not found",
+    "directions": "Directions",
+    "locationCaptured": "Location captured",
+    "crates": "Crate balance",
+    "cratesLater": "Crate balances appear here once crate returns are recorded.",
+    "history": "Distributor history",
+    "noHistory": "Always served by the current distributor",
+    "reassign": "Move to another distributor",
+    "reassignTitle": "Move {{name}}",
+    "reassignBody": "Currently served by {{from}}. The move is kept in the history.",
+    "newDistributor": "New distributor",
+    "reassignReason": "Reason",
+    "deactivateTitle": "Deactivate {{name}}?",
+    "activateTitle": "Activate {{name}}?",
+    "deactivateBody": "Inactive retailers cannot be chosen for new crate returns.",
+    "tiles": {
+      "total": "Total",
+      "missing": "Location missing"
+    },
+    "columns": {
+      "shop": "Shop",
+      "distributor": "Distributor",
+      "location": "Location"
+    },
+    "fields": {
+      "owner": "Owner"
+    },
+    "toast": {
+      "added": "{{name}} added",
+      "saved": "{{name}} saved",
+      "activated": "{{name}} activated",
+      "deactivated": "{{name}} deactivated",
+      "reassigned": "{{name}} moved to {{to}}"
+    },
+    "portalTitle": "My retailers",
+    "portalDescription": "Shops you supply. Tap a tile to filter; open a shop to see its crates."
+  }
+}
