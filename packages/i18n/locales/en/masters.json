@@ -1,0 +1,242 @@
+{
+  "fields": {
+    "code": "Code",
+    "codeHelper": "Short unique code in capitals, e.g. AYD-01",
+    "name": "Name",
+    "nameEn": "Name (English)",
+    "nameHi": "Name (Hindi)",
+    "nameHiHelper": "Optional. English is shown when this is empty.",
+    "status": "Status",
+    "depot": "Depot",
+    "city": "City",
+    "district": "District",
+    "state": "State",
+    "cityDistrict": "City, district",
+    "sortOrder": "Display order",
+    "sortOrderHelper": "Lower numbers come first",
+    "categorySortHelper": "Order of the category chips in the distributor app",
+    "cutoff": "Order cutoff",
+    "cutoffTime": "Cutoff time",
+    "cutoffDay": "Cutoff day",
+    "activeDays": "Delivery days",
+    "activeDaysHelper": "Days of the week this cycle delivers",
+    "deliveryWindow": "Delivery window",
+    "deliveryWindowHelper": "Shown to distributors, e.g. 04:00–07:00",
+    "colour": "Colour",
+    "colourHelper": "Helps staff recognise the crate, e.g. #2478C8",
+    "colourPicker": "Pick a colour",
+    "capacity": "Capacity (units)",
+    "capacityHelper": "Packs that fit in one crate",
+    "deposit": "Deposit value",
+    "depositHelper": "Optional, for reference",
+    "mandatory": "Mandatory for registration",
+    "mandatoryHelper": "Applicants cannot submit without it",
+    "mandatoryShort": "Mandatory",
+    "optionalShort": "Optional",
+    "requirement": "Requirement",
+    "hasExpiry": "Has an expiry date",
+    "hasExpiryHelper": "Asks for the expiry date on upload",
+    "iconKey": "Icon key",
+    "iconKeyHelper": "Optional icon name used by the apps",
+    "products": "Products",
+    "route": "Route",
+    "distributorCount": "Distributors"
+  },
+  "list": {
+    "searchPlaceholder": "Search by code or name…",
+    "allStatuses": "All statuses"
+  },
+  "actions": {
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "rowMenu": "Actions for {{code}}"
+  },
+  "confirm": {
+    "activateTitle": "Activate {{name}}?",
+    "activateBody": "It becomes available for selection again.",
+    "deactivateTitle": "Deactivate {{name}}?",
+    "deactivateBody": "It stays in existing records but can no longer be chosen for new ones. You can activate it again later."
+  },
+  "form": {
+    "editTitle": "Edit {{name}}",
+    "requiredHint": "Fields marked * are required.",
+    "choose": "Choose…"
+  },
+  "toast": {
+    "saved": "{{name}} saved",
+    "activated": "{{name}} activated",
+    "deactivated": "{{name}} deactivated"
+  },
+  "yes": "Yes",
+  "no": "No",
+  "cutoffSummary": "{{time}}, {{day}}",
+  "cutoffDay": {
+    "0": "same day",
+    "1": "day before",
+    "2": "2 days before"
+  },
+  "weekdays": {
+    "everyDay": "Every day",
+    "none": "No days",
+    "short": {
+      "0": "Sun",
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat"
+    },
+    "long": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    }
+  },
+  "routes": {
+    "title": "Routes",
+    "description": "Areas the dairy supplies, such as Ayodhya - 01. Distributors, retailers, orders and prices are linked to a route.",
+    "add": "Add route"
+  },
+  "deliveryCycles": {
+    "title": "Delivery cycles",
+    "description": "Morning and evening deliveries, with the time by which distributors must order.",
+    "add": "Add delivery cycle"
+  },
+  "uom": {
+    "title": "Units of measure",
+    "description": "Units used for pack sizes, such as ML, L, G and KG.",
+    "add": "Add unit"
+  },
+  "crateTypes": {
+    "title": "Crate types",
+    "description": "Crates whose balances are tracked for distributors and retailers.",
+    "add": "Add crate type"
+  },
+  "documentTypes": {
+    "title": "Document types",
+    "description": "Documents distributors upload when they register.",
+    "add": "Add document type"
+  },
+  "categories": {
+    "title": "Categories",
+    "description": "Product groups shown as filter chips in the distributor app.",
+    "add": "Add category"
+  },
+  "holidays": {
+    "title": "Holidays and non-delivery days",
+    "description": "Dates with no delivery. Distributors cannot order for these dates.",
+    "add": "Add non-delivery day",
+    "addHint": "Applies to all cycles and routes unless you pick one.",
+    "date": "Date",
+    "reason": "Reason",
+    "reasonEn": "Reason (English)",
+    "reasonHi": "Reason (Hindi)",
+    "cycle": "Cycle",
+    "route": "Route",
+    "allCycles": "All cycles",
+    "allRoutes": "All routes",
+    "past": "Past",
+    "upcoming": "Upcoming",
+    "showPast": "Show past dates",
+    "empty": "No upcoming non-delivery days",
+    "added": "Non-delivery day added",
+    "removed": "Non-delivery day removed",
+    "removeLabel": "Remove {{date}}",
+    "removeTitle": "Remove {{date}}?",
+    "removeBody": "Deliveries will be possible on this date again."
+  },
+  "upload": {
+    "title": "Upload masters",
+    "description": "Load your existing records from Excel before going live. Go in order: later masters refer to codes from earlier ones. Each file is checked row by row, and nothing changes until you apply it.",
+    "template": "Download template",
+    "upload": "Upload file",
+    "templateFor": "Download the {{name}} template",
+    "uploadFor": "Upload {{name}}",
+    "kinds": {
+      "routes": {
+        "title": "Routes",
+        "hint": "Code, name and depot of each route. Existing codes are updated."
+      },
+      "categories": {
+        "title": "Product categories",
+        "hint": "Code, name and icon. Products refer to the category code."
+      },
+      "products": {
+        "title": "Products",
+        "hint": "SKU, pack, category, crate type, pieces and litres per crate. Existing SKUs are updated."
+      },
+      "distributors": {
+        "title": "Distributors",
+        "hint": "Firm, owner, mobile, address and route codes. Each gets a distributor code and can sign in with their mobile."
+      },
+      "retailers": {
+        "title": "Retailers",
+        "hint": "Shops under each distributor, by distributor code or mobile."
+      },
+      "crateBalances": {
+        "title": "Opening crate balances",
+        "hint": "Crates held by each distributor and retailer on go-live. The balance is set to the figure given."
+      }
+    },
+    "prices": {
+      "title": "Prices",
+      "hint": "Distributor prices are uploaded from the Prices page, with the date they start.",
+      "open": "Go to prices"
+    },
+    "dialogTitle": "Upload {{name}}",
+    "dialogHint": "Checking {{file}}. Review the rows, then apply the valid ones.",
+    "checking": "Checking the file…",
+    "noRows": "The file has no rows below the header.",
+    "problemsOnly": "Only rows with problems",
+    "errorsNote": "Rows with problems are left out. Correct them in the file and upload it again; rows already applied are then skipped.",
+    "apply_one": "Apply {{count}} row",
+    "apply_other": "Apply {{count}} rows",
+    "applied": "{{name}}: {{created}} added, {{updated}} updated, {{skipped}} skipped, {{failed}} not applied",
+    "counts": {
+      "create_one": "{{count}} new",
+      "create_other": "{{count}} new",
+      "update_one": "{{count}} to update",
+      "update_other": "{{count}} to update",
+      "skip_one": "{{count}} skipped",
+      "skip_other": "{{count}} skipped",
+      "error_one": "{{count}} with problems",
+      "error_other": "{{count}} with problems"
+    },
+    "columns": {
+      "row": "Row",
+      "record": "Record",
+      "result": "Result"
+    },
+    "actions": {
+      "CREATE": "New",
+      "UPDATE": "Update",
+      "SKIP": "Skip",
+      "ERROR": "Problem"
+    },
+    "skip": {
+      "unchanged": "Same as the current record",
+      "distributorExists": "A distributor with this mobile already exists",
+      "retailerExists": "This distributor already has a retailer with this mobile",
+      "balanceSame": "The balance is already this figure"
+    },
+    "errors": {
+      "duplicateRow": "Appears more than once in the file",
+      "yesNo": "Enter Yes or No",
+      "unknownCategory": "No category with this code",
+      "unknownUnit": "No unit with this code",
+      "unknownCrateType": "No active crate type with this code",
+      "unknownRoute": "No route with this code",
+      "unknownDistributor": "No active distributor with this code or mobile",
+      "unknownRetailer": "No retailer with this code under this distributor",
+      "routeNotDistributors": "The distributor does not serve this route",
+      "wholeNumber": "Enter a whole number, 0 or more",
+      "date": "Enter a date as YYYY-MM-DD, not in the future",
+      "routeNotRoute": "The route is not in one of the distributor's routes"
+    }
+  }
+}
