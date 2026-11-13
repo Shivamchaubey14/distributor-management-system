@@ -1,0 +1,108 @@
+{
+  "status": {
+    "NOT_PLACED": "Not placed",
+    "DRAFT": "Draft",
+    "SUBMITTED": "Submitted",
+    "CONFIRMED": "Confirmed",
+    "PROCESSING": "Processing",
+    "DISPATCHED": "Dispatched",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled",
+    "REJECTED": "Rejected"
+  },
+  "action": {
+    "SUBMIT": "Place order",
+    "MODIFY": "Change order",
+    "CANCEL": "Cancel order",
+    "DELETE_DRAFT": "Delete draft",
+    "CONFIRM": "Confirm",
+    "REJECT": "Reject",
+    "START_PROCESSING": "Start processing",
+    "DISPATCH": "Mark dispatched",
+    "DELIVER": "Mark delivered"
+  },
+  "fields": {
+    "orderNumber": "Order no.",
+    "deliveryDate": "Delivery date",
+    "cycle": "Cycle",
+    "route": "Route",
+    "distributor": "Distributor",
+    "totalQuantity": "Total quantity",
+    "orderValue": "Order value",
+    "gstIncluded": "Includes GST of {{amount}}",
+    "status": "Status",
+    "placedAt": "Placed",
+    "reason": "Reason",
+    "shortSupplyCredit": "Short-supply credit",
+    "netPayable": "Value as supplied",
+    "extraSupplyCharge": "Extra supply",
+    "orderedValue": "Ordered value"
+  },
+  "cart": {
+    "title": "My order",
+    "view": "View order",
+    "empty": "Your cart is empty",
+    "emptyHint": "Add products from the Products step.",
+    "clear": "Clear cart",
+    "clearConfirm": "Remove all products from the cart?",
+    "editableUntil": "You can change this order until {{time}}"
+  },
+  "confirmation": {
+    "title": "Order placed",
+    "body": "Order {{number}} for {{cycle}} delivery on {{date}}.",
+    "awaitingTitle": "Pay to place your order",
+    "awaitingBody": "Order {{number}} for {{cycle}} delivery on {{date}} is saved. It is placed with the dairy once it is paid."
+  },
+  "priceChanged": {
+    "title": "Prices have changed",
+    "body": "Please check the new prices before placing your order.",
+    "line": "{{product}}: {{oldPrice}} → {{newPrice}}"
+  },
+  "repeatLast": "Repeat last order",
+  "history": "Order history",
+  "timeline": "Timeline",
+  "pendingGroup": "Pending",
+  "submittedGroup": "Submitted",
+  "confirmedGroup": "Confirmed",
+  "acceptance": {
+    "waitingTitle": "Did this delivery arrive?",
+    "waitingBody": "Accept it once the goods have reached you. Your next order can be placed after that.",
+    "waitingStaff": "Waiting for the distributor to accept this delivery. Their new orders are on hold until then.",
+    "accept": "Accept delivery",
+    "confirmTitle": "Accept delivery of {{number}}?",
+    "confirmBody": "Confirm that this order has reached you as sent. Your account is billed for what was sent: extra units are charged and units not sent are credited.",
+    "accepted": "Delivery of {{number}} accepted",
+    "acceptedLine": "Delivery accepted by {{name}}, {{time}}",
+    "acceptedForLine": "Accepted for the distributor by {{name}}, {{time}}: {{reason}}",
+    "acceptFor": "Accept for distributor",
+    "acceptForTitle": "Accept {{number}} for the distributor?",
+    "acceptForBody": "Only when the distributor cannot accept it themselves, for example they are away. They are told, and the reason is kept in the history.",
+    "timeline": "Delivery accepted",
+    "toAccept": "To accept",
+    "blockTitle_one": "Accept your last delivery first",
+    "blockTitle_other": "Accept your {{count}} deliveries first",
+    "blockBody": "A new order can be placed once you accept what has been delivered. Check the goods, then accept.",
+    "deliveredFor": "Delivered for {{date}} · {{cycle}}",
+    "view": "View order",
+    "viewSlips": "Check the slips"
+  },
+  "payment": {
+    "PAID": "Paid",
+    "PART_PAID": "Part paid",
+    "PENDING": "Payment pending",
+    "pendingLine": "{{amount}} still to pay",
+    "partLine": "{{paid}} paid, {{left}} still to pay",
+    "paidLine": "Paid in full on {{date}}",
+    "nothingDue": "Nothing to pay"
+  },
+  "paymentCard": {
+    "title": "Payment",
+    "due": "Order value now",
+    "paidForOrder": "Paid for this order",
+    "fromCredit": "Taken from your credit",
+    "credited": "Credited to account",
+    "creditedHint": "Paid beyond the order value after it was reduced. It settles other orders or stays as credit.",
+    "balance": "Balance to pay",
+    "settled": "Fully paid"
+  }
+}
