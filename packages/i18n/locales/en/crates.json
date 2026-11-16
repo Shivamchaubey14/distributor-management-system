@@ -1,0 +1,158 @@
+{
+  "kinds": {
+    "RETAILER_RETURN": "Return from retailer",
+    "RETAILER_ISSUE": "Issue to retailer",
+    "DAIRY_ISSUE": "Received from dairy",
+    "DAIRY_RETURN": "Returned to dairy",
+    "ADJUSTMENT": "Adjustment"
+  },
+  "kindsHint": {
+    "RETAILER_RETURN": "Empty crates a shop gave back to you",
+    "RETAILER_ISSUE": "Crates you left at a shop with stock"
+  },
+  "status": {
+    "SUBMITTED": "Recorded",
+    "VERIFIED": "Verified",
+    "REJECTED": "Rejected",
+    "CANCELLED": "Cancelled"
+  },
+  "lines": {
+    "increase": "One more {{name}}",
+    "decrease": "One less {{name}}",
+    "quantity": "Number of {{name}}",
+    "clear": "Clear {{name}}"
+  },
+  "portal": {
+    "title": "Crates",
+    "description": "Crates you hold and crates with your shops. Record every return and issue so the balances stay right.",
+    "held": "With you",
+    "withRetailers": "With your retailers",
+    "tabs": {
+      "record": "Record",
+      "history": "History",
+      "daily": "Day by day"
+    }
+  },
+  "record": {
+    "kind": "What happened",
+    "retailer": "Retailer",
+    "chooseRetailer": "Choose a shop",
+    "date": "Date",
+    "dateHelper": "Today or up to 3 days back",
+    "crates": "Crates",
+    "holds_one": "Shop holds {{count}}",
+    "holds_other": "Shop holds {{count}}",
+    "notes": "Notes (optional)",
+    "missing": "Choose a shop and enter at least one crate.",
+    "negativeWarning": "This return is more than the shop holds by our records. The opening balance may be wrong; you can still save it.",
+    "negativeTitle": "More than the shop holds",
+    "saveAnyway": "Save anyway",
+    "saveReturn": "Save return",
+    "saveIssue": "Save issue",
+    "returnSaved": "Return {{number}} saved",
+    "issueSaved": "Issue {{number}} saved"
+  },
+  "history": {
+    "number": "No.",
+    "date": "Date",
+    "kind": "Type",
+    "party": "With",
+    "crates": "Crates",
+    "status": "Status",
+    "dairy": "Dairy",
+    "forOrder": "Order {{number}}",
+    "empty": "No crate movements yet",
+    "cancelTitle": "Cancel {{number}}?",
+    "cancelBody": "Use this only for a mistake made today. The crates come off the shop's record.",
+    "cancelConfirm": "Cancel entry",
+    "cancelled": "{{number}} cancelled"
+  },
+  "retailerCard": {
+    "title": "Crate balance",
+    "recent": "Latest movements"
+  },
+  "admin": {
+    "title": "Crates",
+    "description": "Balances by shop and distributor, every movement behind them, and verification of returns.",
+    "tabs": {
+      "balances": "Balances",
+      "movements": "Movements",
+      "daily": "Day by day"
+    }
+  },
+  "balances": {
+    "partyType": "Show",
+    "retailers": "Retailers",
+    "distributors": "Distributors",
+    "retailer": "Retailer",
+    "distributor": "Distributor",
+    "allDistributors": "All distributors",
+    "search": "Search by name or code",
+    "byType": "By crate type",
+    "total": "Total"
+  },
+  "movements": {
+    "allKinds": "All types",
+    "allStatuses": "All statuses"
+  },
+  "verify": {
+    "open": "Verify",
+    "title": "Verify {{number}}",
+    "hint": "{{shop}} returned these to {{distributor}}. Enter what was actually counted.",
+    "recorded_one": "recorded {{count}}",
+    "recorded_other": "recorded {{count}}",
+    "counted": "Counted {{name}}",
+    "remarks": "Remarks",
+    "correctedHint": "Counts differ from the record, so remarks are needed.",
+    "reasonNeeded": "Give remarks for a rejection or a corrected count.",
+    "reject": "Reject",
+    "verify": "Verify",
+    "verifyCorrected": "Verify with corrected count",
+    "verified": "{{number}} verified",
+    "rejected": "{{number}} rejected"
+  },
+  "dairy": {
+    "open": "Record dairy movement",
+    "title": "Record dairy movement",
+    "hint": "Crates sent to a distributor, or brought back by them to the depot.",
+    "type": "Movement",
+    "forOrder": "Crates sent with {{number}}",
+    "prefilled": "Filled in from ordered quantity ÷ units per crate. Change it to what actually went out.",
+    "recordForOrder": "Record crates sent",
+    "saved": "{{number}} saved"
+  },
+  "adjust": {
+    "open": "Adjust balance",
+    "title": "Adjust a crate balance",
+    "hint": "For opening balances and corrections. Use + to add and − to remove. Every adjustment is audited.",
+    "reason": "Reason",
+    "missing": "Choose whose balance, enter at least one change and give a reason.",
+    "saved": "{{number}} saved"
+  },
+  "daily": {
+    "title": "Day by day",
+    "from": "From",
+    "to": "To",
+    "crateType": "Crate type",
+    "allTypes": "All crate types",
+    "distributor": "Distributor",
+    "chooseDistributor": "Choose a distributor",
+    "pickDistributor": "Choose a distributor to see their crates day by day",
+    "quick": "Quick ranges",
+    "range": {
+      "week": "Last 7 days",
+      "fortnight": "Last 14 days",
+      "month": "This month"
+    },
+    "date": "Date",
+    "received": "Received from dairy",
+    "issued": "Given to retailers",
+    "returned": "Back from retailers",
+    "toDairy": "Returned to dairy",
+    "corrections": "Corrections",
+    "withYou": "With you",
+    "withRetailers": "With retailers",
+    "noMovement": "No movement",
+    "opening": "Balances are at the end of each day. Before {{date}}: {{you}} with you, {{shops}} with retailers."
+  }
+}
