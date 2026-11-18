@@ -1,0 +1,47 @@
+{
+  "title": "डैशबोर्ड",
+  "subtitle": "{{date}} की डिलीवरी के ऑर्डर और गतिविधि",
+  "filters": {
+    "date": "डिलीवरी की तारीख",
+    "cycle": "चक्र",
+    "allCycles": "सभी चक्र"
+  },
+  "ordersFor": "ऑर्डर · {{cycle}}",
+  "ordersAllCycles": "ऑर्डर · सभी चक्र",
+  "parties": "वितरक और रिटेलर",
+  "kpi": {
+    "ordersSubmitted": "जमा, पुष्टि बाकी",
+    "ordersConfirmed": "पुष्टि हो गई",
+    "ordersDraft": "ड्राफ़्ट, जमा नहीं हुए",
+    "notYetOrdered": "अभी तक ऑर्डर नहीं",
+    "orderValue": "ऑर्डर का मूल्य",
+    "crateVerifications": "जाँच के लिए क्रेट वापसी",
+    "distributorsActive": "सक्रिय वितरक",
+    "distributorsTotal": "सभी वितरक",
+    "pendingApproval": "जाँच के लिए पंजीकरण",
+    "retailers": "रिटेलर (सक्रिय / कुल)",
+    "retailersValue": "{{active}} / {{total}}"
+  },
+  "trend": {
+    "title": "पिछले 30 दिन",
+    "orders": "ऑर्डर",
+    "value": "मूल्य",
+    "aria": "पिछले 30 दिनों के ऑर्डर का लाइन चार्ट",
+    "ordersValue_one": "{{n}} ऑर्डर",
+    "ordersValue_other": "{{n}} ऑर्डर"
+  },
+  "demand": {
+    "title": "उत्पाद के अनुसार माँग",
+    "hint": "चुनी गई तारीख के लिए ऑर्डर की गई यूनिट, शीर्ष 10",
+    "aria": "हर उत्पाद की ऑर्डर की गई यूनिट का बार चार्ट",
+    "units": "{{n}} यूनिट",
+    "empty": "इस तारीख के लिए अभी कोई ऑर्डर नहीं"
+  },
+  "top": {
+    "title": "शीर्ष 10 वितरक, पिछले 30 दिन",
+    "empty": "इस तारीख के लिए अभी कोई ऑर्डर नहीं"
+  },
+  "bottom": {
+    "title": "सबसे कम 10 वितरक, पिछले 30 दिन"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Dashboard",
+  "subtitle": "Orders and activity for delivery on {{date}}",
+  "filters": {
+    "date": "Delivery date",
+    "cycle": "Cycle",
+    "allCycles": "All cycles"
+  },
+  "ordersFor": "Orders · {{cycle}}",
+  "ordersAllCycles": "Orders · all cycles",
+  "parties": "Distributors and retailers",
+  "kpi": {
+    "ordersSubmitted": "Submitted, awaiting confirmation",
+    "ordersConfirmed": "Confirmed",
+    "ordersDraft": "Drafts not yet submitted",
+    "notYetOrdered": "Not yet ordered",
+    "orderValue": "Order value",
+    "crateVerifications": "Crate returns to verify",
+    "distributorsActive": "Active distributors",
+    "distributorsTotal": "All distributors",
+    "pendingApproval": "Registrations to review",
+    "retailers": "Retailers (active / total)",
+    "retailersValue": "{{active}} / {{total}}"
+  },
+  "trend": {
+    "title": "Last 30 days",
+    "orders": "Orders",
+    "value": "Value",
+    "aria": "Line chart of orders over the last 30 days",
+    "ordersValue_one": "{{n}} order",
+    "ordersValue_other": "{{n}} orders"
+  },
+  "demand": {
+    "title": "Demand by product",
+    "hint": "Units ordered for the selected date, top 10",
+    "aria": "Bar chart of units ordered per product",
+    "units": "{{n}} units",
+    "empty": "No orders for this date yet"
+  },
+  "top": {
+    "title": "Top 10 distributors, last 30 days",
+    "empty": "No orders for this date yet"
+  },
+  "bottom": {
+    "title": "Lowest 10 distributors, last 30 days"
+  }
+}
