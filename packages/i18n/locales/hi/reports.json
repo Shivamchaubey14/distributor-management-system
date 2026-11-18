@@ -1,0 +1,222 @@
+{
+  "title": "रिपोर्ट",
+  "description": "रिपोर्ट चुनें, तारीख़ें और फ़िल्टर लगाएँ, फिर आँकड़े देखें या डाउनलोड करें।",
+  "choose": "रिपोर्ट",
+  "groups": {
+    "orders": "ऑर्डर",
+    "crates": "क्रेट"
+  },
+  "titles": {
+    "daily-orders": "दैनिक ऑर्डर",
+    "cycle-summary": "सुबह और शाम",
+    "monthly-orders": "मासिक रुझान",
+    "product-wise": "उत्पाद के अनुसार",
+    "distributor-wise": "वितरक के अनुसार",
+    "route-wise": "रूट के अनुसार",
+    "delivery": "डिलीवरी और कम आपूर्ति",
+    "cancelled-orders": "रद्द और अस्वीकृत",
+    "crate-movements": "क्रेट आवाजाही",
+    "crate-balances": "क्रेट बकाया",
+    "distributor-performance": "वितरक नियमितता"
+  },
+  "portalTitles": {
+    "distributor-wise": "मेरी दुकानें"
+  },
+  "about": {
+    "daily-orders": "तारीख़ों के सभी ऑर्डर, स्थिति, चक्र और रूट के अनुसार।",
+    "cycle-summary": "सुबह और शाम के चक्र में हर उत्पाद की मात्रा और मूल्य।",
+    "monthly-orders": "हर दिन के ऑर्डर और मूल्य, पिछली अवधि से बदलाव के साथ।",
+    "product-wise": "हर उत्पाद की मात्रा, मूल्य और हिस्सा।",
+    "distributor-wise": "हर वितरक के ऑर्डर और मूल्य।",
+    "route-wise": "हर रूट के ऑर्डर और मूल्य।",
+    "delivery": "रवाना बनाम डिलीवर, और रूट के अनुसार कम आपूर्ति।",
+    "cancelled-orders": "रद्द या अस्वीकृत ऑर्डर, दिए गए कारण के साथ।",
+    "crate-movements": "दिए और लौटाए गए क्रेट, दुकान, वितरक और क्रेट प्रकार के अनुसार।",
+    "crate-balances": "उस तारीख़ पर किसके पास क्रेट हैं, और कितने दिनों से।",
+    "distributor-performance": "उपलब्ध चक्रों में से कितनों में ऑर्डर दिया, मूल्य में बदलाव और रद्दीकरण।"
+  },
+  "portalAbout": {
+    "distributor-wise": "आपकी दुकानें, लोकेशन और उनके पास क्रेट के साथ।"
+  },
+  "filters": {
+    "dates": "तारीख़ें",
+    "label": "फ़िल्टर",
+    "from": "से",
+    "to": "तक",
+    "asOf": "तारीख़",
+    "cycle": "चक्र",
+    "route": "रूट",
+    "distributor": "वितरक",
+    "category": "श्रेणी",
+    "product": "उत्पाद",
+    "status": "स्थिति",
+    "retailer": "रिटेलर",
+    "allCycles": "सभी चक्र",
+    "allRoutes": "सभी रूट",
+    "allDistributors": "सभी वितरक",
+    "allCategories": "सभी श्रेणियाँ",
+    "allProducts": "सभी उत्पाद",
+    "allStatuses": "सभी स्थितियाँ",
+    "allRetailers": "सभी रिटेलर",
+    "reset": "फ़िल्टर हटाएँ",
+    "noDates": "यह सूची आज की है; तारीख़ें लागू नहीं होतीं।"
+  },
+  "ranges": {
+    "label": "जल्दी तारीख़ चुनें",
+    "today": "आज",
+    "last7": "पिछले 7 दिन",
+    "thisMonth": "इस महीने",
+    "lastMonth": "पिछले महीने"
+  },
+  "summary": {
+    "orders": "ऑर्डर",
+    "placedValue": "दिए गए ऑर्डर का मूल्य",
+    "distributorsOrdered": "ऑर्डर देने वाले वितरक",
+    "cancelledOrRejected": "रद्द या अस्वीकृत",
+    "units": "यूनिट",
+    "value": "मूल्य",
+    "averagePerDay": "प्रति दिन औसत",
+    "changeVsPrevious": "पिछली अवधि से बदलाव",
+    "products": "ऑर्डर हुए उत्पाद",
+    "retailers": "दुकानें",
+    "activeRetailers": "सक्रिय दुकानें",
+    "withLocation": "लोकेशन वाली दुकानें",
+    "cratesHeld": "दुकानों के पास क्रेट",
+    "routes": "रूट",
+    "dispatched": "रवाना ऑर्डर",
+    "delivered": "डिलीवर ऑर्डर",
+    "shortUnits": "कम यूनिट",
+    "shortOrders": "कम आपूर्ति वाले ऑर्डर",
+    "cancelled": "रद्द",
+    "rejected": "अस्वीकृत",
+    "valueLost": "इन ऑर्डरों का मूल्य",
+    "distributors": "सक्रिय वितरक",
+    "averageRegularity": "औसत नियमितता",
+    "neverOrdered": "बिल्कुल ऑर्डर नहीं दिया",
+    "cancellations": "रद्दीकरण",
+    "issuedToRetailers": "दुकानों को दिए",
+    "returnedByRetailers": "दुकानों ने लौटाए",
+    "receivedFromDairy": "डेयरी से मिले",
+    "returnedToDairy": "डेयरी को लौटाए",
+    "withRetailers": "दुकानों के पास क्रेट",
+    "withDistributors": "वितरकों के पास क्रेट",
+    "retailersHolding": "क्रेट रखने वाली दुकानें",
+    "oldestDays": "सबसे पुराना बकाया क्रेट (दिन)"
+  },
+  "columns": {
+    "orderNumber": "ऑर्डर नं.",
+    "deliveryDate": "डिलीवरी तारीख़",
+    "cycle": "चक्र",
+    "distributor": "वितरक",
+    "distributorCode": "कोड",
+    "route": "रूट",
+    "status": "स्थिति",
+    "units": "यूनिट",
+    "value": "मूल्य",
+    "product": "उत्पाद",
+    "category": "श्रेणी",
+    "date": "तारीख़",
+    "orders": "ऑर्डर",
+    "sku": "SKU",
+    "share": "हिस्सा",
+    "retailerCode": "कोड",
+    "retailer": "रिटेलर",
+    "locality": "मोहल्ला",
+    "city": "शहर",
+    "location": "लोकेशन",
+    "retailerStatus": "स्थिति",
+    "cratesHeld": "क्रेट बकाया",
+    "distributorsOrdered": "वितरक",
+    "deliveredUnits": "डिलीवर हुए",
+    "shortUnits": "कम",
+    "reason": "कारण",
+    "by": "किसने",
+    "cyclesOrdered": "ऑर्डर वाले चक्र",
+    "cyclesAvailable": "उपलब्ध चक्र",
+    "regularity": "नियमितता",
+    "valueChange": "मूल्य में बदलाव",
+    "cancellations": "रद्द",
+    "txnNumber": "प्रविष्टि नं.",
+    "txnType": "आवाजाही",
+    "crateType": "क्रेट प्रकार",
+    "quantity": "क्रेट",
+    "txnStatus": "स्थिति",
+    "party": "किसके पास",
+    "partyCode": "कोड",
+    "partyName": "नाम",
+    "balance": "क्रेट",
+    "oldestSince": "सबसे पुराना कब से",
+    "daysOutstanding": "कितने दिन से",
+    "issued": "दुकानों को दिए",
+    "returned": "दुकानों ने लौटाए"
+  },
+  "codes": {
+    "status": {
+      "DRAFT": "ड्राफ़्ट",
+      "SUBMITTED": "जमा किया",
+      "CONFIRMED": "पुष्ट",
+      "PROCESSING": "तैयार हो रहा है",
+      "DISPATCHED": "रवाना",
+      "DELIVERED": "डिलीवर हुआ",
+      "CANCELLED": "रद्द",
+      "REJECTED": "अस्वीकृत"
+    },
+    "cycle": {
+      "AM": "सुबह (AM)",
+      "PM": "शाम (PM)"
+    },
+    "txnType": {
+      "RETAILER_RETURN": "रिटेलर से वापसी",
+      "RETAILER_ISSUE": "रिटेलर को दिए",
+      "DAIRY_ISSUE": "डेयरी से मिले",
+      "DAIRY_RETURN": "डेयरी को लौटाए",
+      "ADJUSTMENT": "समायोजन"
+    },
+    "txnStatus": {
+      "SUBMITTED": "दर्ज",
+      "VERIFIED": "सत्यापित",
+      "REJECTED": "अस्वीकृत",
+      "CANCELLED": "रद्द"
+    },
+    "retailerStatus": {
+      "ACTIVE": "सक्रिय",
+      "INACTIVE": "निष्क्रिय"
+    },
+    "party": {
+      "RETAILER": "दुकान",
+      "DISTRIBUTOR": "वितरक"
+    },
+    "location": {
+      "LOCATED": "दर्ज",
+      "NOT_LOCATED": "नहीं है"
+    }
+  },
+  "chart": {
+    "title": "{{by}} के अनुसार {{measure}}",
+    "measure": "दिखाएँ",
+    "aria": "{{by}} के अनुसार {{measure}} का चार्ट। यही आँकड़े नीचे तालिका में हैं।"
+  },
+  "table": {
+    "title": "विवरण",
+    "rows_one": "{{count}} पंक्ति",
+    "rows_other": "{{count}} पंक्तियाँ",
+    "showMore": "{{count}} और दिखाएँ",
+    "empty": "इन तारीख़ों और फ़िल्टर के लिए कुछ नहीं",
+    "generated": "{{time}} पर तैयार"
+  },
+  "export": {
+    "excel": "एक्सेल",
+    "pdf": "PDF",
+    "label": "डाउनलोड",
+    "downloading": "आपकी फ़ाइल तैयार हो रही है…",
+    "background_one": "इस रिपोर्ट में {{count}} पंक्ति है, इसलिए यह पीछे से तैयार होगी। तैयार होने पर हम सूचना देंगे।",
+    "background_other": "इस रिपोर्ट में {{count}} पंक्तियाँ हैं, इसलिए यह पीछे से तैयार होगी। तैयार होने पर हम सूचना देंगे।",
+    "recent": "हाल के डाउनलोड",
+    "none": "अभी कोई डाउनलोड नहीं",
+    "again": "फिर डाउनलोड करें",
+    "expired": "लिंक समाप्त",
+    "running": "तैयार हो रहा है",
+    "failed": "विफल",
+    "validFor": "लिंक 24 घंटे चलते हैं।"
+  }
+}

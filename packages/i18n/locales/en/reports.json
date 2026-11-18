@@ -1,0 +1,222 @@
+{
+  "title": "Reports",
+  "description": "Pick a report, set the dates and filters, then read the figures or download them.",
+  "choose": "Report",
+  "groups": {
+    "orders": "Orders",
+    "crates": "Crates"
+  },
+  "titles": {
+    "daily-orders": "Daily orders",
+    "cycle-summary": "Morning and evening",
+    "monthly-orders": "Monthly trend",
+    "product-wise": "By product",
+    "distributor-wise": "By distributor",
+    "route-wise": "By route",
+    "delivery": "Delivery and short supply",
+    "cancelled-orders": "Cancelled and rejected",
+    "crate-movements": "Crate movements",
+    "crate-balances": "Crate balances",
+    "distributor-performance": "Distributor regularity"
+  },
+  "portalTitles": {
+    "distributor-wise": "My shops"
+  },
+  "about": {
+    "daily-orders": "Every order for the dates, by status, cycle and route.",
+    "cycle-summary": "Quantity and value of each product in the morning and evening cycles.",
+    "monthly-orders": "Orders and value per day, with the change from the period before.",
+    "product-wise": "Quantity, value and share of each product.",
+    "distributor-wise": "Orders and value per distributor.",
+    "route-wise": "Orders and value per route.",
+    "delivery": "Dispatched against delivered, and short supply by route.",
+    "cancelled-orders": "Orders cancelled or rejected, with the reason given.",
+    "crate-movements": "Crates issued and returned, by shop, distributor and crate type.",
+    "crate-balances": "Who holds crates on the date, and for how many days.",
+    "distributor-performance": "Cycles ordered out of cycles available, value change and cancellations."
+  },
+  "portalAbout": {
+    "distributor-wise": "Your shops with location and crates held."
+  },
+  "filters": {
+    "dates": "Dates",
+    "label": "Filters",
+    "from": "From",
+    "to": "To",
+    "asOf": "As on",
+    "cycle": "Cycle",
+    "route": "Route",
+    "distributor": "Distributor",
+    "category": "Category",
+    "product": "Product",
+    "status": "Status",
+    "retailer": "Retailer",
+    "allCycles": "All cycles",
+    "allRoutes": "All routes",
+    "allDistributors": "All distributors",
+    "allCategories": "All categories",
+    "allProducts": "All products",
+    "allStatuses": "All statuses",
+    "allRetailers": "All retailers",
+    "reset": "Reset filters",
+    "noDates": "This list is as of today; dates do not apply."
+  },
+  "ranges": {
+    "label": "Quick dates",
+    "today": "Today",
+    "last7": "Last 7 days",
+    "thisMonth": "This month",
+    "lastMonth": "Last month"
+  },
+  "summary": {
+    "orders": "Orders",
+    "placedValue": "Value of placed orders",
+    "distributorsOrdered": "Distributors who ordered",
+    "cancelledOrRejected": "Cancelled or rejected",
+    "units": "Units",
+    "value": "Value",
+    "averagePerDay": "Average per day",
+    "changeVsPrevious": "Change from previous period",
+    "products": "Products ordered",
+    "retailers": "Shops",
+    "activeRetailers": "Active shops",
+    "withLocation": "Shops with location",
+    "cratesHeld": "Crates with shops",
+    "routes": "Routes",
+    "dispatched": "Orders dispatched",
+    "delivered": "Orders delivered",
+    "shortUnits": "Units short",
+    "shortOrders": "Orders with short supply",
+    "cancelled": "Cancelled",
+    "rejected": "Rejected",
+    "valueLost": "Value of these orders",
+    "distributors": "Active distributors",
+    "averageRegularity": "Average regularity",
+    "neverOrdered": "Did not order at all",
+    "cancellations": "Cancellations",
+    "issuedToRetailers": "Issued to shops",
+    "returnedByRetailers": "Returned by shops",
+    "receivedFromDairy": "Received from dairy",
+    "returnedToDairy": "Returned to dairy",
+    "withRetailers": "Crates with shops",
+    "withDistributors": "Crates with distributors",
+    "retailersHolding": "Shops holding crates",
+    "oldestDays": "Oldest crate out (days)"
+  },
+  "columns": {
+    "orderNumber": "Order no.",
+    "deliveryDate": "Delivery date",
+    "cycle": "Cycle",
+    "distributor": "Distributor",
+    "distributorCode": "Code",
+    "route": "Route",
+    "status": "Status",
+    "units": "Units",
+    "value": "Value",
+    "product": "Product",
+    "category": "Category",
+    "date": "Date",
+    "orders": "Orders",
+    "sku": "SKU",
+    "share": "Share",
+    "retailerCode": "Code",
+    "retailer": "Retailer",
+    "locality": "Locality",
+    "city": "City",
+    "location": "Location",
+    "retailerStatus": "Status",
+    "cratesHeld": "Crates held",
+    "distributorsOrdered": "Distributors",
+    "deliveredUnits": "Delivered",
+    "shortUnits": "Short",
+    "reason": "Reason",
+    "by": "By",
+    "cyclesOrdered": "Cycles ordered",
+    "cyclesAvailable": "Cycles available",
+    "regularity": "Regularity",
+    "valueChange": "Value change",
+    "cancellations": "Cancelled",
+    "txnNumber": "Entry no.",
+    "txnType": "Movement",
+    "crateType": "Crate type",
+    "quantity": "Crates",
+    "txnStatus": "Status",
+    "party": "Held by",
+    "partyCode": "Code",
+    "partyName": "Name",
+    "balance": "Crates",
+    "oldestSince": "Oldest since",
+    "daysOutstanding": "Days out",
+    "issued": "Issued to shops",
+    "returned": "Returned by shops"
+  },
+  "codes": {
+    "status": {
+      "DRAFT": "Draft",
+      "SUBMITTED": "Submitted",
+      "CONFIRMED": "Confirmed",
+      "PROCESSING": "Processing",
+      "DISPATCHED": "Dispatched",
+      "DELIVERED": "Delivered",
+      "CANCELLED": "Cancelled",
+      "REJECTED": "Rejected"
+    },
+    "cycle": {
+      "AM": "Morning (AM)",
+      "PM": "Evening (PM)"
+    },
+    "txnType": {
+      "RETAILER_RETURN": "Return from retailer",
+      "RETAILER_ISSUE": "Issue to retailer",
+      "DAIRY_ISSUE": "Received from dairy",
+      "DAIRY_RETURN": "Returned to dairy",
+      "ADJUSTMENT": "Adjustment"
+    },
+    "txnStatus": {
+      "SUBMITTED": "Recorded",
+      "VERIFIED": "Verified",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "retailerStatus": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "party": {
+      "RETAILER": "Shop",
+      "DISTRIBUTOR": "Distributor"
+    },
+    "location": {
+      "LOCATED": "Captured",
+      "NOT_LOCATED": "Missing"
+    }
+  },
+  "chart": {
+    "title": "{{measure}} by {{by}}",
+    "measure": "Show",
+    "aria": "Chart of {{measure}} by {{by}}. The same figures are in the table below."
+  },
+  "table": {
+    "title": "Details",
+    "rows_one": "{{count}} row",
+    "rows_other": "{{count}} rows",
+    "showMore": "Show {{count}} more",
+    "empty": "Nothing for these dates and filters",
+    "generated": "Prepared at {{time}}"
+  },
+  "export": {
+    "excel": "Excel",
+    "pdf": "PDF",
+    "label": "Download",
+    "downloading": "Preparing your file…",
+    "background_one": "This report has {{count}} row, so it is prepared in the background. We will notify you when it is ready.",
+    "background_other": "This report has {{count}} rows, so it is prepared in the background. We will notify you when it is ready.",
+    "recent": "Recent downloads",
+    "none": "No downloads yet",
+    "again": "Download again",
+    "expired": "Link expired",
+    "running": "Preparing",
+    "failed": "Failed",
+    "validFor": "Links work for 24 hours."
+  }
+}
