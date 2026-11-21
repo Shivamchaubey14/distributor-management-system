@@ -1,0 +1,1533 @@
+// Shwetdhara Distributor Management System: the database (MySQL 8, InnoDB,
+// utf8mb4_0900_ai_ci). docs/DATABASE_DESIGN.md is the reference; this file
+// follows it and adds what Phase 2 built (GRNs and stock, accounts and
+// payments, credit, kept-open windows, page access, dispatch changes).
+//
+// Conventions: snake_case tables and columns (@@map / @map), INT UNSIGNED
+// keys, DECIMAL money (never float), DATETIME(3) in UTC, DATE for business
+// dates (Asia/Kolkata), soft delete on masters and parties, created_by /
+// updated_by on business rows. Generated columns, full-text indexes and the
+// append-only audit triggers are hand-written SQL in the migration.
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ---------------------------------------------------------------------------
+// Enums (lifecycle statuses fixed in code; anything the business configures
+// is a lookup table instead)
+// ---------------------------------------------------------------------------
+
+enum UserType {
+  STAFF
+  DISTRIBUTOR
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  LOCKED
+}
+
+enum Language {
+  en
+  hi
+}
+
+enum Platform {
+  ANDROID
+  IOS
+  WEB
+}
+
+enum OtpPurpose {
+  LOGIN
+  REGISTER
+  CHANGE_MOBILE
+  STAFF_2FA
+  RESET_PASSWORD
+}
+
+enum DistributorStatus {
+  PENDING_APPROVAL
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  REJECTED
+}
+
+enum RetailerStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum DocumentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  EXPIRED
+  SUPERSEDED
+}
+
+enum ChangeRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PriceScope {
+  BASE
+  ROUTE
+  DISTRIBUTOR
+}
+
+enum OrderStatus {
+  DRAFT
+  SUBMITTED
+  CONFIRMED
+  PROCESSING
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+  REJECTED
+}
+
+enum OrderSource {
+  MOBILE
+  WEB
+  ADMIN
+}
+
+enum ActorType {
+  USER
+  SYSTEM
+}
+
+/// Steps in an order's history that are not a status change (D-14, DEC-048, DEC-061).
+enum OrderEvent {
+  CHANGED
+  ACCEPTED
+  DISPATCH_CHANGED
+  PAID_CONFIRMED
+}
+
+enum PaymentMode {
+  CASH
+  UPI
+  BANK_TRANSFER
+  CHEQUE
+}
+
+enum PaymentIntentStatus {
+  PENDING
+  PAID
+  EXPIRED
+}
+
+enum GrnStatus {
+  DRAFT
+  POSTED
+  CANCELLED
+}
+
+/// DEC-071: a dispatch slip is issued, or cancelled with a reason.
+enum DispatchSlipStatus {
+  ISSUED
+  CANCELLED
+}
+
+enum GrnLineKind {
+  RECEIVED
+  RETURNED
+}
+
+enum CrateTxnType {
+  RETAILER_ISSUE
+  RETAILER_RETURN
+  DAIRY_ISSUE
+  DAIRY_RETURN
+  ADJUSTMENT
+}
+
+enum CrateTxnStatus {
+  SUBMITTED
+  VERIFIED
+  REJECTED
+  CANCELLED
+}
+
+enum CratePartyType {
+  RETAILER
+  DISTRIBUTOR
+}
+
+enum AnnouncementTarget {
+  ALL
+  ROUTES
+  DISTRIBUTORS
+}
+
+enum OutboxStatus {
+  PENDING
+  PROCESSED
+  FAILED
+}
+
+enum ExportFormat {
+  XLSX
+  PDF
+}
+
+enum ExportStatus {
+  QUEUED
+  RUNNING
+  DONE
+  FAILED
+}
+
+// ---------------------------------------------------------------------------
+// 1. Identity and access
+// ---------------------------------------------------------------------------
+
+model User {
+  id                Int        @id @default(autoincrement()) @db.UnsignedInt
+  userType          UserType   @map("user_type")
+  /// Set for a distributor login (one login per distributor until Q-17).
+  distributorId     Int?       @unique @map("distributor_id") @db.UnsignedInt
+  fullName          String     @map("full_name") @db.VarChar(120)
+  /// E.164, +91XXXXXXXXXX.
+  mobile            String     @unique @db.VarChar(15)
+  email             String?    @unique @db.VarChar(190)
+  /// Argon2id. Staff; distributors sign in with an OTP.
+  passwordHash      String?    @map("password_hash") @db.VarChar(255)
+  pinHash           String?    @map("pin_hash") @db.VarChar(255)
+  twoFactorEnabled  Boolean    @default(false) @map("two_factor_enabled")
+  status            UserStatus @default(ACTIVE)
+  preferredLanguage Language   @default(en) @map("preferred_language")
+  failedLoginCount  Int        @default(0) @map("failed_login_count") @db.UnsignedSmallInt
+  lockedUntil       DateTime?  @map("locked_until") @db.DateTime(3)
+  lastLoginAt       DateTime?  @map("last_login_at") @db.DateTime(3)
+  /// DEC-063: the sidebar pages an admin chose for this staff user (page keys); NULL follows the roles.
+  pageAccess        Json?      @map("page_access")
+  createdAt         DateTime   @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt         DateTime   @updatedAt @map("updated_at") @db.DateTime(3)
+  deletedAt         DateTime?  @map("deleted_at") @db.DateTime(3)
+
+  distributor   Distributor?     @relation("DistributorLogin", fields: [distributorId], references: [id])
+  roles         UserRole[]
+  routeScopes   UserRouteScope[]
+  devices       UserDevice[]
+  refreshTokens RefreshToken[]
+  notifications Notification[]
+  auditLogs     AuditLog[]
+  idempotency   IdempotencyKey[]
+  exportJobs    ExportJob[]
+
+  // Who did what (created_by / updated_by and named actors).
+  ordersCreated          Order[]                    @relation("OrderCreatedBy")
+  dispatchSlipsCreated   DispatchSlip[]             @relation("DispatchSlipCreatedBy")
+  ordersUpdated          Order[]                    @relation("OrderUpdatedBy")
+  ordersAccepted         Order[]                    @relation("OrderAcceptedBy")
+  orderHistory           OrderStatusHistory[]
+  paymentsRecorded       Payment[]
+  paymentRequests        PaymentIntent[]
+  windowExtensions       OrderWindowExtension[]     @relation("WindowCreatedBy")
+  windowsClosed          OrderWindowExtension[]     @relation("WindowClosedBy")
+  grnsCreated            Grn[]                      @relation("GrnCreatedBy")
+  grnsPosted             Grn[]                      @relation("GrnPostedBy")
+  grnsCancelled          Grn[]                      @relation("GrnCancelledBy")
+  stockAdjustments       StockAdjustment[]
+  crateTxnsCreated       CrateTransaction[]         @relation("CrateCreatedBy")
+  crateTxnsVerified      CrateTransaction[]         @relation("CrateVerifiedBy")
+  pricesCreated          ProductPrice[]
+  priceVersions          PriceListVersion[]
+  distributorsApproved   Distributor[]              @relation("DistributorApprovedBy")
+  routesAssigned         DistributorRoute[]
+  bankAccountsVerified   DistributorBankAccount[]
+  documentsUploaded      DistributorDocument[]      @relation("DocumentUploadedBy")
+  documentsVerified      DistributorDocument[]      @relation("DocumentVerifiedBy")
+  changeRequestsReviewed DistributorChangeRequest[]
+  retailersCaptured      Retailer[]                 @relation("RetailerLocationBy")
+  retailerMoves          RetailerReassignment[]
+  announcements          Announcement[]
+  settingsChanged        AppSetting[]
+
+  @@index([userType, status])
+  @@map("users")
+}
+
+model Role {
+  id          Int      @id @default(autoincrement()) @db.UnsignedInt
+  code        String   @unique @db.VarChar(40)
+  nameEn      String   @map("name_en") @db.VarChar(80)
+  nameHi      String?  @map("name_hi") @db.VarChar(80)
+  description String?  @db.VarChar(255)
+  /// The six built-in roles; they cannot be deleted or renamed.
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  permissions RolePermission[]
+  users       UserRole[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          Int     @id @default(autoincrement()) @db.UnsignedInt
+  /// e.g. orders.create (packages/contracts PERMISSIONS).
+  code        String  @unique @db.VarChar(60)
+  module      String  @db.VarChar(40)
+  description String? @db.VarChar(255)
+
+  roles RolePermission[]
+
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       Int @map("role_id") @db.UnsignedInt
+  permissionId Int @map("permission_id") @db.UnsignedInt
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  userId Int @map("user_id") @db.UnsignedInt
+  roleId Int @map("role_id") @db.UnsignedInt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+/// Staff route restriction; no rows means all routes.
+model UserRouteScope {
+  userId  Int @map("user_id") @db.UnsignedInt
+  routeId Int @map("route_id") @db.UnsignedInt
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  route Route @relation(fields: [routeId], references: [id], onDelete: Cascade)
+
+  @@id([userId, routeId])
+  @@index([routeId])
+  @@map("user_route_scopes")
+}
+
+model UserDevice {
+  id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  userId     Int       @map("user_id") @db.UnsignedInt
+  /// Generated by the app at install.
+  deviceUid  String    @map("device_uid") @db.VarChar(64)
+  platform   Platform
+  deviceName String?   @map("device_name") @db.VarChar(100)
+  appVersion String?   @map("app_version") @db.VarChar(20)
+  osVersion  String?   @map("os_version") @db.VarChar(40)
+  /// Expo push token.
+  pushToken  String?   @map("push_token") @db.VarChar(255)
+  lastSeenAt DateTime? @map("last_seen_at") @db.DateTime(3)
+  revokedAt  DateTime? @map("revoked_at") @db.DateTime(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+
+  user          User           @relation(fields: [userId], references: [id])
+  refreshTokens RefreshToken[]
+
+  @@unique([userId, deviceUid])
+  @@map("user_devices")
+}
+
+/// Rotating refresh tokens (ADR-08): a reused token revokes its whole family.
+model RefreshToken {
+  id            Int       @id @default(autoincrement()) @db.UnsignedInt
+  userId        Int       @map("user_id") @db.UnsignedInt
+  deviceId      Int?      @map("device_id") @db.UnsignedInt
+  /// SHA-256 of the token; the token itself is never stored.
+  tokenHash     String    @unique @map("token_hash") @db.Char(64)
+  familyId      String    @map("family_id") @db.Char(36)
+  expiresAt     DateTime  @map("expires_at") @db.DateTime(3)
+  revokedAt     DateTime? @map("revoked_at") @db.DateTime(3)
+  revokedReason String?   @map("revoked_reason") @db.VarChar(40)
+  replacedById  Int?      @map("replaced_by_id") @db.UnsignedInt
+  createdIp     String?   @map("created_ip") @db.VarChar(45)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+
+  user   User        @relation(fields: [userId], references: [id])
+  device UserDevice? @relation(fields: [deviceId], references: [id])
+
+  @@index([familyId])
+  @@index([userId, revokedAt])
+  @@map("refresh_tokens")
+}
+
+/// One-time codes; purged after 30 days.
+model OtpVerification {
+  id         Int        @id @default(autoincrement()) @db.UnsignedInt
+  mobile     String     @db.VarChar(15)
+  purpose    OtpPurpose
+  codeHash   String     @map("code_hash") @db.VarChar(255)
+  expiresAt  DateTime   @map("expires_at") @db.DateTime(3)
+  attempts   Int        @default(0) @db.UnsignedTinyInt
+  consumedAt DateTime?  @map("consumed_at") @db.DateTime(3)
+  requestIp  String?    @map("request_ip") @db.VarChar(45)
+  createdAt  DateTime   @default(now()) @map("created_at") @db.DateTime(3)
+
+  @@index([mobile, purpose, createdAt])
+  @@map("otp_verifications")
+}
+
+// ---------------------------------------------------------------------------
+// 2. Masters
+// ---------------------------------------------------------------------------
+
+/// D-07: e.g. "Ayodhya - 01"; a distributor can serve several.
+model Route {
+  id        Int       @id @default(autoincrement()) @db.UnsignedInt
+  code      String    @unique @db.VarChar(20)
+  nameEn    String    @map("name_en") @db.VarChar(100)
+  nameHi    String?   @map("name_hi") @db.VarChar(100)
+  depotName String?   @map("depot_name") @db.VarChar(100)
+  city      String?   @db.VarChar(80)
+  district  String?   @db.VarChar(80)
+  state     String?   @db.VarChar(80)
+  isActive  Boolean   @default(true) @map("is_active")
+  sortOrder Int       @default(0) @map("sort_order")
+  createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+  deletedAt DateTime? @map("deleted_at") @db.DateTime(3)
+
+  userScopes       UserRouteScope[]
+  distributors     DistributorRoute[]
+  primaryFor       Distributor[]
+  retailers        Retailer[]
+  orders           Order[]
+  nonDeliveryDates NonDeliveryDate[]
+
+  @@index([updatedAt])
+  @@map("routes")
+}
+
+/// DEC-057: one morning delivery (AM); orders close at the cutoff the day before.
+model DeliveryCycle {
+  id                  Int       @id @default(autoincrement()) @db.UnsignedInt
+  code                String    @unique @db.VarChar(20)
+  nameEn              String    @map("name_en") @db.VarChar(60)
+  nameHi              String?   @map("name_hi") @db.VarChar(60)
+  /// "HH:MM", Asia/Kolkata.
+  cutoffTime          String    @map("cutoff_time") @db.Char(5)
+  /// Days before delivery the cutoff falls (-1 = the day before).
+  cutoffDayOffset     Int       @default(-1) @map("cutoff_day_offset") @db.TinyInt
+  deliveryWindowLabel String?   @map("delivery_window_label") @db.VarChar(60)
+  /// Weekdays with a delivery, as a JSON array (0 = Sunday … 6 = Saturday).
+  activeWeekdays      Json      @map("active_weekdays")
+  sortOrder           Int       @default(0) @map("sort_order")
+  isActive            Boolean   @default(true) @map("is_active")
+  createdAt           DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+  deletedAt           DateTime? @map("deleted_at") @db.DateTime(3)
+
+  orders           Order[]
+  nonDeliveryDates NonDeliveryDate[]
+  windowExtensions OrderWindowExtension[]
+
+  @@map("delivery_cycles")
+}
+
+/// Holidays: no delivery on a date (all cycles / all routes when NULL).
+model NonDeliveryDate {
+  id              Int      @id @default(autoincrement()) @db.UnsignedInt
+  date            DateTime @db.Date
+  deliveryCycleId Int?     @map("delivery_cycle_id") @db.UnsignedInt
+  routeId         Int?     @map("route_id") @db.UnsignedInt
+  reasonEn        String   @map("reason_en") @db.VarChar(150)
+  reasonHi        String?  @map("reason_hi") @db.VarChar(150)
+  createdAt       DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt       DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  deliveryCycle DeliveryCycle? @relation(fields: [deliveryCycleId], references: [id])
+  route         Route?         @relation(fields: [routeId], references: [id])
+
+  @@unique([date, deliveryCycleId, routeId])
+  @@map("non_delivery_dates")
+}
+
+model ProductCategory {
+  id        Int       @id @default(autoincrement()) @db.UnsignedInt
+  code      String    @unique @db.VarChar(20)
+  nameEn    String    @map("name_en") @db.VarChar(80)
+  nameHi    String?   @map("name_hi") @db.VarChar(80)
+  iconKey   String?   @map("icon_key") @db.VarChar(40)
+  sortOrder Int       @default(0) @map("sort_order")
+  isActive  Boolean   @default(true) @map("is_active")
+  createdAt DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+  deletedAt DateTime? @map("deleted_at") @db.DateTime(3)
+
+  products Product[]
+
+  @@index([updatedAt])
+  @@map("product_categories")
+}
+
+model UnitOfMeasure {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  /// L, ML, KG, G, PC.
+  code      String   @unique @db.VarChar(10)
+  nameEn    String   @map("name_en") @db.VarChar(40)
+  nameHi    String?  @map("name_hi") @db.VarChar(40)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  products Product[]
+
+  @@map("units_of_measure")
+}
+
+model CrateType {
+  id            Int       @id @default(autoincrement()) @db.UnsignedInt
+  code          String    @unique @db.VarChar(20)
+  nameEn        String    @map("name_en") @db.VarChar(60)
+  nameHi        String?   @map("name_hi") @db.VarChar(60)
+  colourHex     String?   @map("colour_hex") @db.Char(7)
+  imageKey      String?   @map("image_key") @db.VarChar(255)
+  capacityUnits Int?      @map("capacity_units") @db.UnsignedInt
+  depositValue  Decimal?  @map("deposit_value") @db.Decimal(10, 2)
+  isActive      Boolean   @default(true) @map("is_active")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+  deletedAt     DateTime? @map("deleted_at") @db.DateTime(3)
+
+  products Product[]
+  txnItems CrateTransactionItem[]
+  balances CrateBalance[]
+
+  @@map("crate_types")
+}
+
+model DocumentType {
+  id          Int      @id @default(autoincrement()) @db.UnsignedInt
+  /// GST_CERT, PAN, AADHAAR, FSSAI, AGREEMENT, CHEQUE … (Q-13).
+  code        String   @unique @db.VarChar(30)
+  nameEn      String   @map("name_en") @db.VarChar(80)
+  nameHi      String?  @map("name_hi") @db.VarChar(80)
+  isMandatory Boolean  @default(false) @map("is_mandatory")
+  hasExpiry   Boolean  @default(false) @map("has_expiry")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  documents DistributorDocument[]
+
+  @@map("document_types")
+}
+
+/// One row per settings group (otp, ordering, crates, support, app); see appSettingsSchema.
+model AppSetting {
+  key         String   @id @db.VarChar(100)
+  value       Json
+  updatedById Int?     @map("updated_by") @db.UnsignedInt
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  updatedBy User? @relation(fields: [updatedById], references: [id])
+
+  @@map("app_settings")
+}
+
+model SupportFaq {
+  id         Int      @id @default(autoincrement()) @db.UnsignedInt
+  questionEn String   @map("question_en") @db.VarChar(255)
+  questionHi String?  @map("question_hi") @db.VarChar(255)
+  answerEn   String   @map("answer_en") @db.Text
+  answerHi   String?  @map("answer_hi") @db.Text
+  sortOrder  Int      @default(0) @map("sort_order")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  @@map("support_faqs")
+}
+
+// ---------------------------------------------------------------------------
+// 3. Products and pricing
+// ---------------------------------------------------------------------------
+
+model Product {
+  id                  Int       @id @default(autoincrement()) @db.UnsignedInt
+  /// The ERP material code where one exists (Q-20).
+  sku                 String    @unique @db.VarChar(40)
+  categoryId          Int       @map("category_id") @db.UnsignedInt
+  nameEn              String    @map("name_en") @db.VarChar(150)
+  nameHi              String?   @map("name_hi") @db.VarChar(150)
+  descriptionEn       String?   @map("description_en") @db.Text
+  descriptionHi       String?   @map("description_hi") @db.Text
+  packSize            Decimal   @map("pack_size") @db.Decimal(10, 3)
+  uomId               Int       @map("uom_id") @db.UnsignedInt
+  /// Pouch, Cup, Bottle, Block.
+  packType            String    @map("pack_type") @db.VarChar(30)
+  hsnCode             String?   @map("hsn_code") @db.VarChar(10)
+  crateTypeId         Int?      @map("crate_type_id") @db.UnsignedInt
+  unitsPerCrate       Int?      @map("units_per_crate") @db.UnsignedInt
+  /// DEC-046: litres (or kg) in a full crate, as the demand sheet counts it.
+  litresPerCrate      Decimal?  @map("litres_per_crate") @db.Decimal(8, 3)
+  minOrderQty         Int       @default(1) @map("min_order_qty") @db.UnsignedInt
+  /// Orders in multiples of this (Q-09).
+  orderMultiple       Int       @default(1) @map("order_multiple") @db.UnsignedInt
+  /// In the catalogue at all.
+  isActive            Boolean   @default(true) @map("is_active")
+  /// Temporarily unavailable: shown, but cannot be ordered (Q-10).
+  isAvailable         Boolean   @default(true) @map("is_available")
+  unavailableReasonEn String?   @map("unavailable_reason_en") @db.VarChar(150)
+  unavailableReasonHi String?   @map("unavailable_reason_hi") @db.VarChar(150)
+  sortOrder           Int       @default(0) @map("sort_order")
+  version             Int       @default(1) @db.UnsignedInt
+  createdAt           DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+  deletedAt           DateTime? @map("deleted_at") @db.DateTime(3)
+
+  category         ProductCategory   @relation(fields: [categoryId], references: [id])
+  uom              UnitOfMeasure     @relation(fields: [uomId], references: [id])
+  crateType        CrateType?        @relation(fields: [crateTypeId], references: [id])
+  images           ProductImage[]
+  prices           ProductPrice[]
+  orderItems       OrderItem[]
+  grnLines         GrnLine[]
+  stockAdjustments StockAdjustment[]
+
+  @@index([categoryId, isActive, sortOrder])
+  @@index([updatedAt])
+  @@map("products")
+}
+
+model ProductImage {
+  id         Int      @id @default(autoincrement()) @db.UnsignedInt
+  productId  Int      @map("product_id") @db.UnsignedInt
+  storageKey String   @map("storage_key") @db.VarChar(255)
+  /// Resized copies {128, 384, 768} by width.
+  variants   Json?
+  isPrimary  Boolean  @default(false) @map("is_primary")
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([productId, sortOrder])
+  @@map("product_images")
+}
+
+/// D-06: distributor price, GST inclusive, by product; DISTRIBUTOR > ROUTE > BASE.
+/// Rows are never edited except to close effective_to when a newer price starts.
+model ProductPrice {
+  id               Int        @id @default(autoincrement()) @db.UnsignedInt
+  productId        Int        @map("product_id") @db.UnsignedInt
+  scope            PriceScope
+  /// route_id or distributor_id; NULL for BASE.
+  scopeRefId       Int?       @map("scope_ref_id") @db.UnsignedInt
+  price            Decimal    @db.Decimal(12, 2)
+  mrp              Decimal?   @db.Decimal(12, 2)
+  /// DEC-044: the retail price to retailers, shown read-only to distributors.
+  retailPrice      Decimal?   @map("retail_price") @db.Decimal(12, 2)
+  /// The dairy's own purchase cost per piece. Staff only.
+  purchasePrice    Decimal?   @map("purchase_price") @db.Decimal(12, 2)
+  taxRate          Decimal    @default(0) @map("tax_rate") @db.Decimal(5, 2)
+  priceIncludesTax Boolean    @default(true) @map("price_includes_tax")
+  effectiveFrom    DateTime   @map("effective_from") @db.DateTime(3)
+  effectiveTo      DateTime?  @map("effective_to") @db.DateTime(3)
+  createdById      Int?       @map("created_by") @db.UnsignedInt
+  createdAt        DateTime   @default(now()) @map("created_at") @db.DateTime(3)
+
+  product    Product     @relation(fields: [productId], references: [id])
+  createdBy  User?       @relation(fields: [createdById], references: [id])
+  orderItems OrderItem[]
+
+  @@index([productId, scope, scopeRefId, effectiveFrom])
+  @@index([scope, scopeRefId])
+  @@map("product_prices")
+}
+
+/// Incremented on every price change; clients send the version they saw (FR-ORD-06).
+model PriceListVersion {
+  id          Int      @id @default(autoincrement()) @db.UnsignedInt
+  version     Int      @unique @db.UnsignedInt
+  reason      String?  @db.VarChar(255)
+  createdById Int?     @map("created_by") @db.UnsignedInt
+  createdAt   DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  createdBy User? @relation(fields: [createdById], references: [id])
+
+  @@map("price_list_versions")
+}
+
+// ---------------------------------------------------------------------------
+// 4. Distributors and retailers
+// ---------------------------------------------------------------------------
+
+model Distributor {
+  id                 Int               @id @default(autoincrement()) @db.UnsignedInt
+  /// Assigned on approval (SD10001 …).
+  code               String?           @unique @db.VarChar(20)
+  firmName           String            @map("firm_name") @db.VarChar(150)
+  ownerName          String            @map("owner_name") @db.VarChar(120)
+  mobile             String            @db.VarChar(15)
+  altMobile          String?           @map("alt_mobile") @db.VarChar(15)
+  email              String?           @db.VarChar(190)
+  gstin              String?           @unique @db.VarChar(15)
+  /// Masked in logs.
+  pan                String?           @db.VarChar(10)
+  addressLine1       String            @map("address_line1") @db.VarChar(200)
+  addressLine2       String?           @map("address_line2") @db.VarChar(200)
+  locality           String?           @db.VarChar(100)
+  city               String            @db.VarChar(80)
+  district           String            @db.VarChar(80)
+  state              String            @db.VarChar(80)
+  pincode            String            @db.Char(6)
+  latitude           Decimal?          @db.Decimal(9, 6)
+  longitude          Decimal?          @db.Decimal(9, 6)
+  status             DistributorStatus @default(PENDING_APPROVAL)
+  statusReason       String?           @map("status_reason") @db.VarChar(255)
+  primaryRouteId     Int?              @map("primary_route_id") @db.UnsignedInt
+  /// Balance brought forward at go-live (positive: the distributor owes the dairy).
+  openingBalance     Decimal           @default(0) @map("opening_balance") @db.Decimal(14, 2)
+  openingBalanceDate DateTime?         @map("opening_balance_date") @db.Date
+  approvedById       Int?              @map("approved_by") @db.UnsignedInt
+  approvedAt         DateTime?         @map("approved_at") @db.DateTime(3)
+  version            Int               @default(1) @db.UnsignedInt
+  createdAt          DateTime          @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt          DateTime          @updatedAt @map("updated_at") @db.DateTime(3)
+  deletedAt          DateTime?         @map("deleted_at") @db.DateTime(3)
+
+  login              User?                      @relation("DistributorLogin")
+  primaryRoute       Route?                     @relation(fields: [primaryRouteId], references: [id])
+  approvedBy         User?                      @relation("DistributorApprovedBy", fields: [approvedById], references: [id])
+  routes             DistributorRoute[]
+  bankAccounts       DistributorBankAccount[]
+  documents          DistributorDocument[]
+  changeRequests     DistributorChangeRequest[]
+  retailers          Retailer[]
+  movedFrom          RetailerReassignment[]     @relation("MovedFrom")
+  movedTo            RetailerReassignment[]     @relation("MovedTo")
+  orders             Order[]
+  windowExtensions   OrderWindowExtension[]
+  payments           Payment[]
+  paymentIntents     PaymentIntent[]
+  creditApplications CreditApplication[]
+  crateTransactions  CrateTransaction[]
+
+  @@index([status])
+  @@index([primaryRouteId])
+  @@index([mobile])
+  @@index([updatedAt])
+  @@map("distributors")
+}
+
+model DistributorRoute {
+  distributorId Int      @map("distributor_id") @db.UnsignedInt
+  routeId       Int      @map("route_id") @db.UnsignedInt
+  assignedById  Int?     @map("assigned_by") @db.UnsignedInt
+  assignedAt    DateTime @default(now()) @map("assigned_at") @db.DateTime(3)
+
+  distributor Distributor @relation(fields: [distributorId], references: [id], onDelete: Cascade)
+  route       Route       @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  assignedBy  User?       @relation(fields: [assignedById], references: [id])
+
+  @@id([distributorId, routeId])
+  @@index([routeId])
+  @@map("distributor_routes")
+}
+
+/// The account number is encrypted (AES-256-GCM, ADR-11); only the last four are readable.
+model DistributorBankAccount {
+  id                 Int                @id @default(autoincrement()) @db.UnsignedInt
+  distributorId      Int                @map("distributor_id") @db.UnsignedInt
+  accountHolder      String             @map("account_holder") @db.VarChar(120)
+  accountNumberEnc   Bytes              @map("account_number_enc") @db.VarBinary(256)
+  accountKeyId       String             @map("account_key_id") @db.VarChar(20)
+  accountLast4       String             @map("account_last4") @db.Char(4)
+  ifsc               String             @db.Char(11)
+  bankName           String?            @map("bank_name") @db.VarChar(100)
+  branchName         String?            @map("branch_name") @db.VarChar(100)
+  isPrimary          Boolean            @default(false) @map("is_primary")
+  verificationStatus VerificationStatus @default(PENDING) @map("verification_status")
+  verifiedById       Int?               @map("verified_by") @db.UnsignedInt
+  verifiedAt         DateTime?          @map("verified_at") @db.DateTime(3)
+  remarks            String?            @db.VarChar(255)
+  createdAt          DateTime           @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt          DateTime           @updatedAt @map("updated_at") @db.DateTime(3)
+
+  distributor Distributor @relation(fields: [distributorId], references: [id])
+  verifiedBy  User?       @relation(fields: [verifiedById], references: [id])
+
+  @@index([distributorId])
+  @@map("distributor_bank_accounts")
+}
+
+/// A replacement upload marks the previous one SUPERSEDED, so history is kept.
+model DistributorDocument {
+  id                   Int            @id @default(autoincrement()) @db.UnsignedInt
+  distributorId        Int            @map("distributor_id") @db.UnsignedInt
+  documentTypeId       Int            @map("document_type_id") @db.UnsignedInt
+  documentNumberMasked String?        @map("document_number_masked") @db.VarChar(40)
+  storageKey           String         @map("storage_key") @db.VarChar(255)
+  originalName         String         @map("original_name") @db.VarChar(255)
+  mimeType             String         @map("mime_type") @db.VarChar(100)
+  sizeBytes            Int            @map("size_bytes") @db.UnsignedInt
+  expiryDate           DateTime?      @map("expiry_date") @db.Date
+  status               DocumentStatus @default(PENDING)
+  verifiedById         Int?           @map("verified_by") @db.UnsignedInt
+  verifiedAt           DateTime?      @map("verified_at") @db.DateTime(3)
+  remarks              String?        @db.VarChar(255)
+  uploadedById         Int?           @map("uploaded_by") @db.UnsignedInt
+  createdAt            DateTime       @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt            DateTime       @updatedAt @map("updated_at") @db.DateTime(3)
+
+  distributor  Distributor  @relation(fields: [distributorId], references: [id])
+  documentType DocumentType @relation(fields: [documentTypeId], references: [id])
+  verifiedBy   User?        @relation("DocumentVerifiedBy", fields: [verifiedById], references: [id])
+  uploadedBy   User?        @relation("DocumentUploadedBy", fields: [uploadedById], references: [id])
+
+  @@index([distributorId, documentTypeId, status])
+  @@index([status])
+  @@map("distributor_documents")
+}
+
+/// Profile changes that need approval (Q-12): mobile, GSTIN, address …
+model DistributorChangeRequest {
+  id            Int                 @id @default(autoincrement()) @db.UnsignedInt
+  distributorId Int                 @map("distributor_id") @db.UnsignedInt
+  fieldGroup    String              @map("field_group") @db.VarChar(30)
+  oldValue      Json?               @map("old_value")
+  newValue      Json                @map("new_value")
+  status        ChangeRequestStatus @default(PENDING)
+  reviewedById  Int?                @map("reviewed_by") @db.UnsignedInt
+  reviewedAt    DateTime?           @map("reviewed_at") @db.DateTime(3)
+  remarks       String?             @db.VarChar(255)
+  createdAt     DateTime            @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt     DateTime            @updatedAt @map("updated_at") @db.DateTime(3)
+
+  distributor Distributor @relation(fields: [distributorId], references: [id])
+  reviewedBy  User?       @relation(fields: [reviewedById], references: [id])
+
+  @@index([distributorId, status])
+  @@map("distributor_change_requests")
+}
+
+model Retailer {
+  id                 Int            @id @default(autoincrement()) @db.UnsignedInt
+  /// Tenant key: every query filters on it.
+  distributorId      Int            @map("distributor_id") @db.UnsignedInt
+  /// System-generated (A-09).
+  code               String         @unique @db.VarChar(20)
+  /// UUID from a record created offline; the server de-duplicates on it.
+  clientRef          String?        @unique @map("client_ref") @db.Char(36)
+  shopName           String         @map("shop_name") @db.VarChar(150)
+  ownerName          String?        @map("owner_name") @db.VarChar(120)
+  mobile             String         @db.VarChar(15)
+  altMobile          String?        @map("alt_mobile") @db.VarChar(15)
+  address            String?        @db.VarChar(255)
+  locality           String?        @db.VarChar(100)
+  city               String?        @db.VarChar(80)
+  pincode            String?        @db.Char(6)
+  /// Must be one of the distributor's routes (checked in the service).
+  routeId            Int            @map("route_id") @db.UnsignedInt
+  latitude           Decimal?       @db.Decimal(9, 6)
+  longitude          Decimal?       @db.Decimal(9, 6)
+  locationAccuracyM  Decimal?       @map("location_accuracy_m") @db.Decimal(7, 2)
+  locationCapturedAt DateTime?      @map("location_captured_at") @db.DateTime(3)
+  locationCapturedBy Int?           @map("location_captured_by") @db.UnsignedInt
+  status             RetailerStatus @default(ACTIVE)
+  statusReason       String?        @map("status_reason") @db.VarChar(255)
+  version            Int            @default(1) @db.UnsignedInt
+  createdAt          DateTime       @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt          DateTime       @updatedAt @map("updated_at") @db.DateTime(3)
+  deletedAt          DateTime?      @map("deleted_at") @db.DateTime(3)
+
+  distributor       Distributor            @relation(fields: [distributorId], references: [id])
+  route             Route                  @relation(fields: [routeId], references: [id])
+  locationBy        User?                  @relation("RetailerLocationBy", fields: [locationCapturedBy], references: [id])
+  reassignments     RetailerReassignment[]
+  crateTransactions CrateTransaction[]
+
+  @@index([distributorId, status])
+  @@index([distributorId, routeId])
+  @@index([distributorId, mobile])
+  @@index([updatedAt])
+  @@fulltext([shopName, ownerName])
+  @@map("retailers")
+}
+
+model RetailerReassignment {
+  id                Int      @id @default(autoincrement()) @db.UnsignedInt
+  retailerId        Int      @map("retailer_id") @db.UnsignedInt
+  fromDistributorId Int      @map("from_distributor_id") @db.UnsignedInt
+  toDistributorId   Int      @map("to_distributor_id") @db.UnsignedInt
+  reason            String   @db.VarChar(255)
+  changedById       Int?     @map("changed_by") @db.UnsignedInt
+  createdAt         DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  retailer        Retailer    @relation(fields: [retailerId], references: [id])
+  fromDistributor Distributor @relation("MovedFrom", fields: [fromDistributorId], references: [id])
+  toDistributor   Distributor @relation("MovedTo", fields: [toDistributorId], references: [id])
+  changedBy       User?       @relation(fields: [changedById], references: [id])
+
+  @@index([retailerId])
+  @@map("retailer_reassignments")
+}
+
+// ---------------------------------------------------------------------------
+// 5. Orders (D-02 bulk orders, D-03 one per slot)
+// ---------------------------------------------------------------------------
+
+model Order {
+  id               Int         @id @default(autoincrement()) @db.UnsignedInt
+  /// AM261201-000123; set on first submit (drafts have none).
+  orderNumber      String?     @unique @map("order_number") @db.VarChar(20)
+  distributorId    Int         @map("distributor_id") @db.UnsignedInt
+  routeId          Int         @map("route_id") @db.UnsignedInt
+  deliveryCycleId  Int         @map("delivery_cycle_id") @db.UnsignedInt
+  deliveryDate     DateTime    @map("delivery_date") @db.Date
+  status           OrderStatus @default(DRAFT)
+  /// FR-ORD-08: one live order per slot. A STORED generated column (migration
+  /// SQL): distributor|date|cycle|route while the order occupies the slot, else
+  /// NULL; the unique index then allows any number of drafts and cancellations.
+  /// Never written by the application. Its base columns' foreign keys use
+  /// ON UPDATE RESTRICT, as MySQL requires for a stored generated column.
+  slotKey          String?     @unique @map("slot_key") @db.VarChar(60)
+  totalQuantity    Int         @default(0) @map("total_quantity") @db.UnsignedInt
+  subtotal         Decimal     @default(0) @db.Decimal(14, 2)
+  /// Included GST, informational (A-05).
+  taxTotal         Decimal     @default(0) @map("tax_total") @db.Decimal(14, 2)
+  grandTotal       Decimal     @default(0) @map("grand_total") @db.Decimal(14, 2)
+  priceListVersion Int         @map("price_list_version") @db.UnsignedInt
+  source           OrderSource
+  /// Increments on every modification.
+  revision         Int         @default(0) @db.UnsignedInt
+  /// Optimistic lock.
+  version          Int         @default(1) @db.UnsignedInt
+  submittedAt      DateTime?   @map("submitted_at") @db.DateTime(3)
+  confirmedAt      DateTime?   @map("confirmed_at") @db.DateTime(3)
+  dispatchedAt     DateTime?   @map("dispatched_at") @db.DateTime(3)
+  deliveredAt      DateTime?   @map("delivered_at") @db.DateTime(3)
+  cancelledAt      DateTime?   @map("cancelled_at") @db.DateTime(3)
+  cancelReason     String?     @map("cancel_reason") @db.VarChar(255)
+  rejectReason     String?     @map("reject_reason") @db.VarChar(255)
+  overrideReason   String?     @map("override_reason") @db.VarChar(255)
+  /// D-14: the distributor (or staff for them) confirmed the delivery arrived.
+  acceptedAt       DateTime?   @map("accepted_at") @db.DateTime(3)
+  acceptedById     Int?        @map("accepted_by") @db.UnsignedInt
+  acceptedByStaff  Boolean     @default(false) @map("accepted_by_staff")
+  acceptanceReason String?     @map("acceptance_reason") @db.VarChar(255)
+  createdById      Int?        @map("created_by") @db.UnsignedInt
+  updatedById      Int?        @map("updated_by") @db.UnsignedInt
+  createdAt        DateTime    @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt        DateTime    @updatedAt @map("updated_at") @db.DateTime(3)
+
+  distributor        Distributor          @relation(fields: [distributorId], references: [id], onUpdate: Restrict)
+  route              Route                @relation(fields: [routeId], references: [id], onUpdate: Restrict)
+  deliveryCycle      DeliveryCycle        @relation(fields: [deliveryCycleId], references: [id], onUpdate: Restrict)
+  acceptedBy         User?                @relation("OrderAcceptedBy", fields: [acceptedById], references: [id])
+  createdBy          User?                @relation("OrderCreatedBy", fields: [createdById], references: [id])
+  updatedBy          User?                @relation("OrderUpdatedBy", fields: [updatedById], references: [id])
+  items              OrderItem[]
+  history            OrderStatusHistory[]
+  payments           Payment[]
+  paymentIntents     PaymentIntent[]
+  creditApplications CreditApplication[]
+  crateTransactions  CrateTransaction[]
+  dispatchSlips      DispatchSlip[]
+
+  @@index([distributorId, deliveryDate, deliveryCycleId])
+  @@index([status, deliveryDate, deliveryCycleId])
+  @@index([routeId, deliveryDate, deliveryCycleId, status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id                 Int      @id @default(autoincrement()) @db.UnsignedInt
+  orderId            Int      @map("order_id") @db.UnsignedInt
+  productId          Int      @map("product_id") @db.UnsignedInt
+  // Snapshots keep history stable when the catalogue changes.
+  skuSnapshot        String   @map("sku_snapshot") @db.VarChar(40)
+  nameEnSnapshot     String   @map("name_en_snapshot") @db.VarChar(150)
+  nameHiSnapshot     String?  @map("name_hi_snapshot") @db.VarChar(150)
+  packLabelSnapshot  String   @map("pack_label_snapshot") @db.VarChar(40)
+  quantity           Int      @db.UnsignedInt
+  /// Server-resolved, GST inclusive.
+  unitPrice          Decimal  @map("unit_price") @db.Decimal(12, 2)
+  taxRate            Decimal  @default(0) @map("tax_rate") @db.Decimal(5, 2)
+  /// ROUND(quantity × unit_price, 2).
+  lineTotal          Decimal  @map("line_total") @db.Decimal(14, 2)
+  productPriceId     Int?     @map("product_price_id") @db.UnsignedInt
+  /// DEC-048: what the dispatcher sent when it differs from the order.
+  dispatchedQuantity Int?     @map("dispatched_quantity") @db.UnsignedInt
+  /// FR-ORD-19.
+  deliveredQuantity  Int?     @map("delivered_quantity") @db.UnsignedInt
+  createdAt          DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.DateTime(3)
+
+  order        Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product      Product       @relation(fields: [productId], references: [id])
+  productPrice ProductPrice? @relation(fields: [productPriceId], references: [id])
+
+  slipItems DispatchSlipItem[]
+
+  @@unique([orderId, productId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model OrderStatusHistory {
+  id          Int          @id @default(autoincrement()) @db.UnsignedInt
+  orderId     Int          @map("order_id") @db.UnsignedInt
+  fromStatus  OrderStatus? @map("from_status")
+  toStatus    OrderStatus  @map("to_status")
+  /// A step that is not a status change (accepted, dispatch changed, paid).
+  event       OrderEvent?
+  revision    Int          @default(0) @db.UnsignedInt
+  changedById Int?         @map("changed_by") @db.UnsignedInt
+  /// The actor's name when it happened (kept if the user is renamed).
+  actorName   String?      @map("actor_name") @db.VarChar(120)
+  actorType   ActorType    @default(USER) @map("actor_type")
+  reason      String?      @db.VarChar(255)
+  /// Line changes on a modification: { productId: [before, after] }.
+  diff        Json?
+  createdAt   DateTime     @default(now()) @map("created_at") @db.DateTime(3)
+
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy User? @relation(fields: [changedById], references: [id])
+
+  @@index([orderId, createdAt])
+  @@map("order_status_history")
+}
+
+/// DEC-057: the dairy kept one distributor's window open past the cutoff.
+model OrderWindowExtension {
+  id              Int       @id @default(autoincrement()) @db.UnsignedInt
+  distributorId   Int       @map("distributor_id") @db.UnsignedInt
+  deliveryDate    DateTime  @map("delivery_date") @db.Date
+  deliveryCycleId Int       @map("delivery_cycle_id") @db.UnsignedInt
+  until           DateTime  @db.DateTime(3)
+  reason          String    @db.VarChar(255)
+  createdById     Int?      @map("created_by") @db.UnsignedInt
+  createdAt       DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  /// Closed again before it ran out (or replaced by a newer time).
+  revokedAt       DateTime? @map("revoked_at") @db.DateTime(3)
+  revokedById     Int?      @map("revoked_by") @db.UnsignedInt
+
+  distributor   Distributor   @relation(fields: [distributorId], references: [id])
+  deliveryCycle DeliveryCycle @relation(fields: [deliveryCycleId], references: [id])
+  createdBy     User?         @relation("WindowCreatedBy", fields: [createdById], references: [id])
+  revokedBy     User?         @relation("WindowClosedBy", fields: [revokedById], references: [id])
+
+  @@index([distributorId, deliveryDate, deliveryCycleId])
+  @@index([deliveryDate])
+  @@map("order_window_extensions")
+}
+
+/// Running numbers (orders AM261201-000123, GRN/26-27/0001, crate CR…), taken
+/// with SELECT … FOR UPDATE inside the transaction that uses them.
+model DocumentCounter {
+  /// ORD-AM, GRN, CR, CI, DI, DR, CA, DIST, RET.
+  scope     String @db.VarChar(20)
+  /// The day (YYMMDD) or financial year (2627) the sequence runs in.
+  period    String @db.VarChar(8)
+  lastValue Int    @default(0) @map("last_value") @db.UnsignedInt
+
+  @@id([scope, period])
+  @@map("document_counters")
+}
+
+// ---------------------------------------------------------------------------
+// 6. Accounts: payments, payment requests, credit (DEC-043, DEC-060, DEC-061)
+// ---------------------------------------------------------------------------
+
+/// Money received from a distributor: at the depot (staff) or by UPI in the app.
+model Payment {
+  id             Int         @id @default(autoincrement()) @db.UnsignedInt
+  distributorId  Int         @map("distributor_id") @db.UnsignedInt
+  /// The order it was paid for (its payment window), if any.
+  orderId        Int?        @map("order_id") @db.UnsignedInt
+  paymentDate    DateTime    @map("payment_date") @db.Date
+  amount         Decimal     @db.Decimal(14, 2)
+  mode           PaymentMode
+  /// UTR, cheque number …
+  reference      String?     @db.VarChar(60)
+  note           String?     @db.VarChar(255)
+  /// The UPI request it settled.
+  intentId       String?     @unique @map("intent_id") @db.Char(36)
+  recordedById   Int?        @map("recorded_by") @db.UnsignedInt
+  recordedByName String      @map("recorded_by_name") @db.VarChar(120)
+  createdAt      DateTime    @default(now()) @map("created_at") @db.DateTime(3)
+
+  distributor Distributor    @relation(fields: [distributorId], references: [id])
+  order       Order?         @relation(fields: [orderId], references: [id])
+  intent      PaymentIntent? @relation(fields: [intentId], references: [id])
+  recordedBy  User?          @relation(fields: [recordedById], references: [id])
+
+  @@index([distributorId, paymentDate])
+  @@index([orderId])
+  @@map("payments")
+}
+
+/// A UPI payment request (QR) for an order or a balance.
+model PaymentIntent {
+  id            String              @id @db.Char(36)
+  distributorId Int                 @map("distributor_id") @db.UnsignedInt
+  orderId       Int?                @map("order_id") @db.UnsignedInt
+  amount        Decimal             @db.Decimal(14, 2)
+  /// The reference in the UPI link (tr=…).
+  reference     String              @unique @db.VarChar(35)
+  status        PaymentIntentStatus @default(PENDING)
+  expiresAt     DateTime            @map("expires_at") @db.DateTime(3)
+  paidAt        DateTime?           @map("paid_at") @db.DateTime(3)
+  utr           String?             @db.VarChar(30)
+  payerName     String?             @map("payer_name") @db.VarChar(120)
+  payerVpa      String?             @map("payer_vpa") @db.VarChar(100)
+  payeeName     String?             @map("payee_name") @db.VarChar(120)
+  // DEC-060: how an order's balance was worked out.
+  dueAmount     Decimal?            @map("due_amount") @db.Decimal(14, 2)
+  paidForOrder  Decimal?            @map("paid_for_order") @db.Decimal(14, 2)
+  fromCredit    Decimal?            @map("from_credit") @db.Decimal(14, 2)
+  /// DEC-061: credit to use on the order when this payment arrives.
+  creditUsed    Decimal             @default(0) @map("credit_used") @db.Decimal(14, 2)
+  /// DEC-060: the staff member who asked for the balance.
+  requestedById Int?                @map("requested_by") @db.UnsignedInt
+  createdAt     DateTime            @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt     DateTime            @updatedAt @map("updated_at") @db.DateTime(3)
+
+  distributor Distributor @relation(fields: [distributorId], references: [id])
+  order       Order?      @relation(fields: [orderId], references: [id])
+  requestedBy User?       @relation(fields: [requestedById], references: [id])
+  payment     Payment?
+
+  @@index([distributorId, status])
+  @@index([orderId])
+  @@index([status, expiresAt])
+  @@map("payment_intents")
+}
+
+/// DEC-061: credit the distributor chose to use on one order ("Use my credit").
+model CreditApplication {
+  id            Int      @id @default(autoincrement()) @db.UnsignedInt
+  distributorId Int      @map("distributor_id") @db.UnsignedInt
+  orderId       Int      @map("order_id") @db.UnsignedInt
+  appliedOn     DateTime @map("applied_on") @db.Date
+  amount        Decimal  @db.Decimal(14, 2)
+  createdAt     DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  distributor Distributor @relation(fields: [distributorId], references: [id])
+  order       Order       @relation(fields: [orderId], references: [id])
+
+  @@index([distributorId, appliedOn])
+  @@index([orderId])
+  @@map("credit_applications")
+}
+
+// ---------------------------------------------------------------------------
+// 7. Goods received and stock (DEC-059)
+// ---------------------------------------------------------------------------
+
+/// A truck from the supplier, as in the paper GRN book.
+model Grn {
+  id                Int       @id @default(autoincrement()) @db.UnsignedInt
+  /// GRN/26-27/0001, by financial year.
+  grnNumber         String    @unique @map("grn_number") @db.VarChar(20)
+  status            GrnStatus @default(DRAFT)
+  /// The business date the stock is for (the delivery it serves).
+  stockDate         DateTime  @map("stock_date") @db.Date
+  receivedAt        DateTime  @map("received_at") @db.DateTime(3)
+  supplierName      String    @map("supplier_name") @db.VarChar(120)
+  transporterName   String    @map("transporter_name") @db.VarChar(120)
+  vehicleNo         String    @map("vehicle_no") @db.VarChar(20)
+  /// Empty crates handed back to the supplier with this truck.
+  emptyCratesSent   Int       @default(0) @map("empty_crates_sent") @db.UnsignedInt
+  remarks           String?   @db.VarChar(500)
+  // Totals as printed in the book.
+  milkCrates        Int       @default(0) @map("milk_crates") @db.UnsignedInt
+  productCrates     Int       @default(0) @map("product_crates") @db.UnsignedInt
+  netCrates         Int       @default(0) @map("net_crates")
+  returnedCrates    Int       @default(0) @map("returned_crates") @db.UnsignedInt
+  createdById       Int?      @map("created_by") @db.UnsignedInt
+  createdByName     String    @map("created_by_name") @db.VarChar(120)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.DateTime(3)
+  postedById        Int?      @map("posted_by") @db.UnsignedInt
+  postedAt          DateTime? @map("posted_at") @db.DateTime(3)
+  cancelledById     Int?      @map("cancelled_by") @db.UnsignedInt
+  cancelledAt       DateTime? @map("cancelled_at") @db.DateTime(3)
+  cancelReason      String?   @map("cancel_reason") @db.VarChar(255)
+  /// DEC-075: the receiver's signature as SVG path data (600 x 200 box), who signed and when.
+  receiverSignature String?   @map("receiver_signature") @db.Text
+  receiverSignedAt  DateTime? @map("receiver_signed_at") @db.DateTime(3)
+  receiverSignedBy  String?   @map("receiver_signed_by") @db.VarChar(120)
+
+  createdBy   User?     @relation("GrnCreatedBy", fields: [createdById], references: [id])
+  postedBy    User?     @relation("GrnPostedBy", fields: [postedById], references: [id])
+  cancelledBy User?     @relation("GrnCancelledBy", fields: [cancelledById], references: [id])
+  lines       GrnLine[]
+
+  @@index([stockDate, status])
+  @@index([receivedAt])
+  @@map("grns")
+}
+
+/// A line received, or returned to the supplier on the same truck.
+model GrnLine {
+  id          Int         @id @default(autoincrement()) @db.UnsignedInt
+  grnId       Int         @map("grn_id") @db.UnsignedInt
+  kind        GrnLineKind
+  /// NULL for an item written in by hand.
+  productId   Int?        @map("product_id") @db.UnsignedInt
+  /// Product and pack as printed, or what was written in.
+  name        String      @db.VarChar(150)
+  crates      Int         @default(0) @db.UnsignedInt
+  /// Loose pieces beyond whole crates.
+  pieces      Int         @default(0) @db.UnsignedInt
+  /// Counted in TOTAL MILK CRATE rather than PRODUCT CRATE.
+  isMilk      Boolean     @default(false) @map("is_milk")
+  /// crates × units per crate + pieces; 0 for hand-written items.
+  totalPieces Int         @default(0) @map("total_pieces") @db.UnsignedInt
+  /// Why it went back (returns only): leaking, damaged, short-dated.
+  reason      String?     @db.VarChar(150)
+  sortOrder   Int         @default(0) @map("sort_order")
+
+  grn     Grn      @relation(fields: [grnId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id])
+
+  @@index([grnId, kind, sortOrder])
+  @@index([productId])
+  @@map("grn_lines")
+}
+
+/// Stock corrections and opening balances, in signed pieces (stock.adjust).
+model StockAdjustment {
+  id            Int      @id @default(autoincrement()) @db.UnsignedInt
+  stockDate     DateTime @map("stock_date") @db.Date
+  productId     Int      @map("product_id") @db.UnsignedInt
+  pieces        Int
+  reason        String   @db.VarChar(255)
+  createdById   Int?     @map("created_by") @db.UnsignedInt
+  createdByName String   @map("created_by_name") @db.VarChar(120)
+  createdAt     DateTime @default(now()) @map("created_at") @db.DateTime(3)
+
+  product   Product @relation(fields: [productId], references: [id])
+  createdBy User?   @relation(fields: [createdById], references: [id])
+
+  @@index([stockDate, productId])
+  @@map("stock_adjustments")
+}
+
+// ---------------------------------------------------------------------------
+// 8. Crates (D-08 balances tracked)
+// ---------------------------------------------------------------------------
+
+model CrateTransaction {
+  id                  Int             @id @default(autoincrement()) @db.UnsignedInt
+  /// CR251101-000045 (returns), CI… (issues), DI/DR (dairy), CA… (adjustments).
+  txnNumber           String          @unique @map("txn_number") @db.VarChar(20)
+  /// Offline idempotency.
+  clientRef           String?         @unique @map("client_ref") @db.Char(36)
+  distributorId       Int             @map("distributor_id") @db.UnsignedInt
+  /// The other party; NULL for distributor ↔ dairy movements.
+  retailerId          Int?            @map("retailer_id") @db.UnsignedInt
+  /// Set for crates sent with an order at dispatch.
+  orderId             Int?            @map("order_id") @db.UnsignedInt
+  txnType             CrateTxnType    @map("txn_type")
+  /// ADJUSTMENT only: whose balance the signed quantities change.
+  adjustmentParty     CratePartyType? @map("adjustment_party")
+  txnDate             DateTime        @map("txn_date") @db.Date
+  status              CrateTxnStatus  @default(SUBMITTED)
+  notes               String?         @db.VarChar(500)
+  verifiedById        Int?            @map("verified_by") @db.UnsignedInt
+  verifiedAt          DateTime?       @map("verified_at") @db.DateTime(3)
+  verificationRemarks String?         @map("verification_remarks") @db.VarChar(255)
+  createdById         Int?            @map("created_by") @db.UnsignedInt
+  createdByName       String          @map("created_by_name") @db.VarChar(120)
+  createdAt           DateTime        @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt           DateTime        @updatedAt @map("updated_at") @db.DateTime(3)
+
+  distributor Distributor            @relation(fields: [distributorId], references: [id])
+  retailer    Retailer?              @relation(fields: [retailerId], references: [id])
+  order       Order?                 @relation(fields: [orderId], references: [id])
+  verifiedBy  User?                  @relation("CrateVerifiedBy", fields: [verifiedById], references: [id])
+  createdBy   User?                  @relation("CrateCreatedBy", fields: [createdById], references: [id])
+  items       CrateTransactionItem[]
+
+  @@index([distributorId, txnDate])
+  @@index([retailerId, txnDate])
+  @@index([status])
+  @@index([orderId])
+  @@map("crate_transactions")
+}
+
+model CrateTransactionItem {
+  id                 Int  @id @default(autoincrement()) @db.UnsignedInt
+  crateTransactionId Int  @map("crate_transaction_id") @db.UnsignedInt
+  crateTypeId        Int  @map("crate_type_id") @db.UnsignedInt
+  /// Signed for ADJUSTMENT; positive otherwise.
+  quantity           Int
+  verifiedQuantity   Int? @map("verified_quantity")
+
+  transaction CrateTransaction @relation(fields: [crateTransactionId], references: [id], onDelete: Cascade)
+  crateType   CrateType        @relation(fields: [crateTypeId], references: [id])
+
+  @@unique([crateTransactionId, crateTypeId])
+  @@index([crateTypeId])
+  @@map("crate_transaction_items")
+}
+
+/// Summary kept in the same transaction as each crate movement; a nightly
+/// job recomputes it from the ledger and alerts on any difference.
+model CrateBalance {
+  partyType   CratePartyType @map("party_type")
+  partyId     Int            @map("party_id") @db.UnsignedInt
+  crateTypeId Int            @map("crate_type_id") @db.UnsignedInt
+  balance     Int            @default(0)
+  lastTxnId   Int?           @map("last_txn_id") @db.UnsignedInt
+  updatedAt   DateTime       @updatedAt @map("updated_at") @db.DateTime(3)
+
+  crateType CrateType @relation(fields: [crateTypeId], references: [id])
+
+  @@id([partyType, partyId, crateTypeId])
+  @@index([crateTypeId])
+  @@map("crate_balances")
+}
+
+// ---------------------------------------------------------------------------
+// 9. Notifications, audit, infrastructure
+// ---------------------------------------------------------------------------
+
+model Notification {
+  id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  userId     Int       @map("user_id") @db.UnsignedInt
+  type       String    @db.VarChar(50)
+  titleEn    String    @map("title_en") @db.VarChar(150)
+  titleHi    String?   @map("title_hi") @db.VarChar(150)
+  bodyEn     String    @map("body_en") @db.VarChar(1000)
+  bodyHi     String?   @map("body_hi") @db.VarChar(1000)
+  entityType String?   @map("entity_type") @db.VarChar(40)
+  entityId   String?   @map("entity_id") @db.VarChar(40)
+  data       Json?
+  readAt     DateTime? @map("read_at") @db.DateTime(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
+}
+
+model Announcement {
+  id             Int                @id @default(autoincrement()) @db.UnsignedInt
+  titleEn        String             @map("title_en") @db.VarChar(120)
+  titleHi        String             @map("title_hi") @db.VarChar(120)
+  bodyEn         String             @map("body_en") @db.VarChar(1000)
+  bodyHi         String             @map("body_hi") @db.VarChar(1000)
+  targetKind     AnnouncementTarget @map("target_kind")
+  /// Route or distributor ids for ROUTES / DISTRIBUTORS.
+  targetIds      Json?              @map("target_ids")
+  recipientCount Int                @default(0) @map("recipient_count") @db.UnsignedInt
+  publishedAt    DateTime?          @map("published_at") @db.DateTime(3)
+  createdById    Int?               @map("created_by") @db.UnsignedInt
+  createdAt      DateTime           @default(now()) @map("created_at") @db.DateTime(3)
+
+  createdBy User? @relation(fields: [createdById], references: [id])
+
+  @@index([createdAt])
+  @@map("announcements")
+}
+
+/// Append-only: triggers in the migration refuse UPDATE and DELETE.
+model AuditLog {
+  id          Int       @id @default(autoincrement()) @db.UnsignedInt
+  actorUserId Int?      @map("actor_user_id") @db.UnsignedInt
+  actorType   ActorType @default(USER) @map("actor_type")
+  /// The actor's name when it happened.
+  actorName   String?   @map("actor_name") @db.VarChar(120)
+  action      String    @db.VarChar(60)
+  entityType  String    @map("entity_type") @db.VarChar(40)
+  entityId    String    @map("entity_id") @db.VarChar(40)
+  before      Json?
+  after       Json?
+  ip          String?   @db.VarChar(45)
+  userAgent   String?   @map("user_agent") @db.VarChar(255)
+  requestId   String?   @map("request_id") @db.VarChar(40)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.DateTime(3)
+
+  actor User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([actorUserId, createdAt])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+/// Replays a retried request's first response (Idempotency-Key); purged after 72 h.
+model IdempotencyKey {
+  id             Int      @id @default(autoincrement()) @db.UnsignedInt
+  userId         Int      @map("user_id") @db.UnsignedInt
+  idemKey        String   @map("idem_key") @db.Char(36)
+  method         String   @db.VarChar(8)
+  path           String   @db.VarChar(255)
+  requestHash    String   @map("request_hash") @db.Char(64)
+  responseStatus Int      @map("response_status") @db.UnsignedSmallInt
+  responseBody   Json?    @map("response_body")
+  createdAt      DateTime @default(now()) @map("created_at") @db.DateTime(3)
+  expiresAt      DateTime @map("expires_at") @db.DateTime(3)
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@unique([userId, idemKey])
+  @@index([expiresAt])
+  @@map("idempotency_keys")
+}
+
+/// Events written in the same transaction as the change; the worker delivers them.
+model OutboxEvent {
+  id            Int          @id @default(autoincrement()) @db.UnsignedInt
+  eventType     String       @map("event_type") @db.VarChar(60)
+  aggregateType String       @map("aggregate_type") @db.VarChar(40)
+  aggregateId   String       @map("aggregate_id") @db.VarChar(40)
+  payload       Json
+  status        OutboxStatus @default(PENDING)
+  attempts      Int          @default(0) @db.UnsignedSmallInt
+  lastError     String?      @map("last_error") @db.VarChar(500)
+  availableAt   DateTime     @default(now()) @map("available_at") @db.DateTime(3)
+  processedAt   DateTime?    @map("processed_at") @db.DateTime(3)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.DateTime(3)
+
+  @@index([status, availableAt])
+  @@map("outbox_events")
+}
+
+model ExportJob {
+  id            Int          @id @default(autoincrement()) @db.UnsignedInt
+  requestedById Int          @map("requested_by") @db.UnsignedInt
+  reportCode    String       @map("report_code") @db.VarChar(40)
+  format        ExportFormat
+  params        Json
+  status        ExportStatus @default(QUEUED)
+  storageKey    String?      @map("storage_key") @db.VarChar(255)
+  rowCount      Int?         @map("row_count") @db.UnsignedInt
+  error         String?      @db.VarChar(500)
+  expiresAt     DateTime?    @map("expires_at") @db.DateTime(3)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.DateTime(3)
+  updatedAt     DateTime     @updatedAt @map("updated_at") @db.DateTime(3)
+
+  requestedBy User @relation(fields: [requestedById], references: [id])
+
+  @@index([requestedById, createdAt])
+  @@map("export_jobs")
+}
+
+// --- Monitoring (DEC-070) ------------------------------------------------------------------------
+
+/// An error seen by the API, the worker, the web or the phone, grouped by its fingerprint
+/// (like an issue in Sentry): how often, first and last seen, the latest request and stack.
+model SystemError {
+  id            Int       @id @default(autoincrement()) @db.UnsignedInt
+  fingerprint   String    @unique @db.Char(40)
+  source        String    @db.VarChar(20)
+  message       String    @db.VarChar(500)
+  stack         String?   @db.Text
+  location      String?   @db.VarChar(255)
+  count         Int       @default(1) @db.UnsignedInt
+  firstSeenAt   DateTime  @default(now()) @map("first_seen_at") @db.DateTime(3)
+  lastSeenAt    DateTime  @default(now()) @map("last_seen_at") @db.DateTime(3)
+  lastRequestId String?   @map("last_request_id") @db.VarChar(64)
+  resolvedAt    DateTime? @map("resolved_at") @db.DateTime(3)
+  alertedAt     DateTime? @map("alerted_at") @db.DateTime(3)
+
+  @@index([lastSeenAt])
+  @@map("system_errors")
+}
+
+/// A part of the system down or degraded, from when it was noticed until it recovered.
+model SystemIncident {
+  id         Int       @id @default(autoincrement()) @db.UnsignedInt
+  component  String    @db.VarChar(40)
+  status     String    @db.VarChar(20)
+  message    String    @db.VarChar(500)
+  startedAt  DateTime  @default(now()) @map("started_at") @db.DateTime(3)
+  resolvedAt DateTime? @map("resolved_at") @db.DateTime(3)
+
+  @@index([component, resolvedAt])
+  @@index([startedAt])
+  @@map("system_incidents")
+}
+
+/// The last sign of life of a background process (the worker), so others notice it stopped.
+model SystemHeartbeat {
+  name   String   @id @db.VarChar(40)
+  beatAt DateTime @map("beat_at") @db.DateTime(3)
+
+  @@map("system_heartbeats")
+}
+
+/// DEC-071: what one vehicle carries of one distributor's order, printed as the
+/// dispatch slip (the GRN book's page) and shown to the distributor. An order
+/// can go out on several vehicles, each with its own slip.
+model DispatchSlip {
+  id                  Int                @id @default(autoincrement()) @db.UnsignedInt
+  /// DS/26-27/0001, by financial year from the document counter.
+  slipNumber          String             @unique @map("slip_number") @db.VarChar(20)
+  orderId             Int                @map("order_id") @db.UnsignedInt
+  transporterName     String             @map("transporter_name") @db.VarChar(120)
+  vehicleNo           String             @map("vehicle_no") @db.VarChar(20)
+  status              DispatchSlipStatus @default(ISSUED)
+  cancelReason        String?            @map("cancel_reason") @db.VarChar(255)
+  cancelledAt         DateTime?          @map("cancelled_at") @db.DateTime(3)
+  cancelledBy         String?            @map("cancelled_by") @db.VarChar(120)
+  createdById         Int?               @map("created_by") @db.UnsignedInt
+  /// The dispatcher's name when issued (signs the slip; kept if the user is renamed).
+  createdByName       String             @map("created_by_name") @db.VarChar(120)
+  createdAt           DateTime           @default(now()) @map("created_at") @db.DateTime(3)
+  /// The driver's signature, taken on the dispatcher's phone: SVG path data in a 600 x 200 box.
+  driverSignature     String?            @map("driver_signature") @db.Text
+  driverSignedAt      DateTime?          @map("driver_signed_at") @db.DateTime(3)
+  /// DEC-073: the dispatcher's own signature (same form), when and by whom.
+  dispatcherSignature String?            @map("dispatcher_signature") @db.Text
+  dispatcherSignedAt  DateTime?          @map("dispatcher_signed_at") @db.DateTime(3)
+  dispatcherSignedBy  String?            @map("dispatcher_signed_by") @db.VarChar(120)
+
+  order     Order              @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  createdBy User?              @relation("DispatchSlipCreatedBy", fields: [createdById], references: [id])
+  items     DispatchSlipItem[]
+
+  @@index([orderId])
+  @@map("dispatch_slips")
+}
+
+model DispatchSlipItem {
+  id          Int @id @default(autoincrement()) @db.UnsignedInt
+  slipId      Int @map("slip_id") @db.UnsignedInt
+  orderItemId Int @map("order_item_id") @db.UnsignedInt
+  /// Pieces of the order line on this vehicle.
+  quantity    Int @db.UnsignedInt
+
+  slip      DispatchSlip @relation(fields: [slipId], references: [id], onDelete: Cascade)
+  orderItem OrderItem    @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+
+  @@unique([slipId, orderItemId])
+  @@index([orderItemId])
+  @@map("dispatch_slip_items")
+}
