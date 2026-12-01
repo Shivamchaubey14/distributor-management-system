@@ -1,0 +1,28 @@
+appId: in.shwetdhara.distributor
+name: A distributor signs in, sets a PIN and sees Home
+---
+- launchApp:
+    clearState: true
+- tapOn: 'English'
+- tapOn: 'Continue'
+- tapOn: 'Sign in'
+- tapOn: '98765 43210' # the mobile field's placeholder
+- inputText: '9876543210'
+- tapOn: 'Send code'
+- inputText: '123456'
+- assertVisible: 'Set a 4-digit PIN'
+- tapOn: '1'
+- tapOn: '2'
+- tapOn: '3'
+- tapOn: '4'
+- assertVisible: 'Enter the PIN again'
+- tapOn: '1'
+- tapOn: '2'
+- tapOn: '3'
+- tapOn: '4'
+- runFlow:
+    when:
+      visible: 'Not now' # the biometrics offer, on phones that have it
+    commands:
+      - tapOn: 'Not now'
+- assertVisible: '.*Govind.*'

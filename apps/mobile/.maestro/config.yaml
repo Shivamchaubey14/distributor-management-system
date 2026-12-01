@@ -1,0 +1,4 @@
+flows:
+  - 01-sign-in-distributor.yaml
+  - 02-place-order.yaml
+  - 03-sign-in-staff.yaml

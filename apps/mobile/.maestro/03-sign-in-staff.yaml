@@ -1,0 +1,15 @@
+appId: in.shwetdhara.distributor
+name: Dairy staff sign in with the password
+---
+- launchApp:
+    clearState: true
+- tapOn: 'English'
+- tapOn: 'Continue'
+- tapOn: 'Sign in'
+- tapOn: 'Dairy staff'
+- tapOn: 'admin@shwetdhara.test' # the field's placeholder
+- inputText: 'admin@shwetdhara.test'
+- tapOn: 'Password'
+- inputText: 'Demo@12345'
+- tapOn: 'Sign in'
+- assertVisible: '.*Rahul.*'

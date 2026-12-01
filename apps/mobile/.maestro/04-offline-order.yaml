@@ -1,0 +1,21 @@
+appId: in.shwetdhara.distributor
+name: With the API, an order placed offline is queued and sent when online (DEC-068)
+# Android only (airplane mode); the app built with EXPO_PUBLIC_API_URL; Govind's window open.
+---
+- runFlow: 01-sign-in-distributor.yaml
+- setAirplaneMode: enabled
+- assertVisible: 'Offline.*'
+- tapOn: 'New order'
+- tapOn:
+    text: 'Add .* to cart'
+    index: 0
+- tapOn: '.*item.*'
+- tapOn: 'Continue to review'
+- tapOn: 'Place order'
+- assertVisible: 'Will be submitted when online. Not yet placed.'
+- tapOn: 'OK'
+- assertVisible: '.*waiting to sync.*'
+- setAirplaneMode: disabled
+- extendedWaitUntil:
+    notVisible: '.*waiting to sync.*'
+    timeout: 90000

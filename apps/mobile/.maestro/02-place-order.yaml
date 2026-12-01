@@ -1,0 +1,13 @@
+appId: in.shwetdhara.distributor
+name: A distributor places an order
+---
+- runFlow: 01-sign-in-distributor.yaml
+- tapOn: 'New order'
+- tapOn:
+    text: 'Add .* to cart'
+    index: 0
+- tapOn: '.*item.*' # the cart summary at the bottom
+- tapOn: 'Continue to review'
+- tapOn: 'Place order'
+# The order number (its hyphen may be one that does not break the line).
+- assertVisible: '(AM|PM)\d{6}.\d{6}'
