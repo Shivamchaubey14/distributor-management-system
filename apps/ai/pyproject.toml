@@ -1,0 +1,18 @@
+[project]
+name = "dms-ai"
+version = "0.1.0"
+description = "Shwetdhara DMS AI assistant service (ADR-19): LangGraph + a local model on Ollama"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "httpx>=0.27,<1",
+  "langgraph>=0.2,<2",
+  "redis>=5,<6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
