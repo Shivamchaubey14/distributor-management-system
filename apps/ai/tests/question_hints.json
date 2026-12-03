@@ -1,0 +1,3726 @@
+{
+ "How many orders for tomorrow?": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "how many orders today": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "show today's orders": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "list of orders for 5 December": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-05",
+  "byDelivery": true,
+  "amount": null,
+  "time": "17:00",
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-05",
+   "to": "2026-12-05",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "what is the total order value today": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "aaj ke orders kitne hain": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "kal ke order dikhao": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "kal ke orders ki list do": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "आज कितने ऑर्डर आए": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "hi"
+ },
+ "कल के ऑर्डर दिखाओ": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "hi"
+ },
+ "Govind ke aaj ke order dikhao": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "orders of Shiv Shakti Dairy for tomorrow": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "how many orders were delivered yesterday": {
+  "rulesTool": "orders_summary",
+  "date": "2026-11-30",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-11-30",
+   "to": "2026-11-30",
+   "key": "yesterday"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "kitne orders confirm hue aaj": {
+  "rulesTool": "confirm_orders",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "which orders are still pending": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "dispatched orders today": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "aaj kitne order cancel hue": {
+  "rulesTool": "cancel_order",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "rejected orders for tomorrow": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "kitne order deliver ho gaye": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "रद्द हुए ऑर्डर कितने हैं": {
+  "rulesTool": "cancel_order",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "hi"
+ },
+ "What is the status of AM261202-000004?": {
+  "rulesTool": "order_status",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": "AM261202-000004",
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "AM261202-000001 kahan tak pahuncha": {
+  "rulesTool": "order_status",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": "AM261202-000001",
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "show order AM261201-000003": {
+  "rulesTool": "order_status",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": "AM261201-000003",
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "AM261202-000002 का स्टेटस क्या है": {
+  "rulesTool": "order_status",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": "AM261202-000002",
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "demand sheet for tomorrow": {
+  "rulesTool": "demand_sheet",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "loading sheet for tomorrow": {
+  "rulesTool": "demand_sheet",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "30 november ka dispatch sheet dijiye": {
+  "rulesTool": "demand_sheet",
+  "date": "2026-11-30",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-11-30",
+   "to": "2026-11-30",
+   "key": "yesterday"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kal kitna maal bhejna hai": {
+  "rulesTool": null,
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kal ki demand batao": {
+  "rulesTool": "demand_sheet",
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "कल की डिमांड शीट दिखाओ": {
+  "rulesTool": "demand_sheet",
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "how much of each product is ordered for tomorrow": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "kal kitna paneer bhejna hai": {
+  "rulesTool": null,
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "Who has not ordered yet?": {
+  "rulesTool": "not_ordered",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "not ordered yet?",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "kisne abhi tak order nahi kiya": {
+  "rulesTool": "not_ordered",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "किसने ऑर्डर नहीं किया": {
+  "rulesTool": "not_ordered",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "hi"
+ },
+ "jin distributor ne order nahi lagaya hai unki list do": {
+  "rulesTool": "not_ordered",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "which distributors are yet to order for tomorrow": {
+  "rulesTool": "not_ordered",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "kitne distributors ne aaj order kiya": {
+  "rulesTool": "distributors_list",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "how many distributors have ordered for tomorrow": {
+  "rulesTool": "distributors_list",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "is the ordering window open": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "window",
+  "draftLang": "en"
+ },
+ "kya ordering window abhi khula hai": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "window",
+  "draftLang": "en"
+ },
+ "when does ordering close today": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "window",
+  "draftLang": "en"
+ },
+ "order kab tak le sakte hain aaj": {
+  "rulesTool": "orders_summary",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "for whom was ordering kept open": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "ordering kept open",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "ऑर्डर विंडो कब बंद होगी": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": true,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "window",
+  "draftLang": "hi"
+ },
+ "what is the order window": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "window",
+  "draftLang": "en"
+ },
+ "what is the cutoff": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "window",
+  "draftLang": "en"
+ },
+ "how many distributors are there": {
+  "rulesTool": "distributors_list",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "list all distributors": {
+  "rulesTool": "distributors_list",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kitne vitarak hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "वितरकों की सूची दिखाओ": {
+  "rulesTool": "distributors_list",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "active distributors": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "which distributors are suspended": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "distributors on route Ayodhya - 01": {
+  "rulesTool": "distributors_list",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": "13:00",
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "Govind ka mobile number kya hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "Shiv Shakti Dairy kis route par hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "details of Saryu Distributors": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "Govind Kumar Traders ki jankari do": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "गोविंद का मोबाइल नंबर": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "any new distributor applications?": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "koi naya distributor apply kiya hai?": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "pending registrations": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how many applications are waiting for approval": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "नए आवेदन कितने हैं": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "explain registrations": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "humare paas kul kitne utpaad hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "kul kitne utpaad hain",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how products are there. to choose while giving an order": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "how many products are there": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "list all products": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "कुल कितने उत्पाद हैं": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "kaun kaun se products hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "paneer products kaun se hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "which products are unavailable": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": true,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "unavailable",
+  "draftLang": "en"
+ },
+ "kaun sa product abhi available nahi hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "show the catalogue": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how many items can a distributor order": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "dahi ke kitne product hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "categories kitni hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "what are the product categories": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "श्रेणियाँ दिखाओ": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "what's the rate of paneer?": {
+  "rulesTool": "product_price",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "toned milk ka daam kya hai": {
+  "rulesTool": "product_price",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "paneer ka rate kya hai": {
+  "rulesTool": "product_price",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "दूध की कीमत क्या है": {
+  "rulesTool": "product_price",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "MRP of full cream milk 500 ml": {
+  "rulesTool": "product_price",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "price of curd 200 g": {
+  "rulesTool": "product_price",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "sales this week": {
+  "rulesTool": "sales_report",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-11-30",
+   "to": "2026-12-01",
+   "key": "thisWeek"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "is mahine ki bikri kitni hui": {
+  "rulesTool": "sales_report",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "revenue for the last 30 days": {
+  "rulesTool": "sales_report",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "t 30 days",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-11-02",
+   "to": "2026-12-01",
+   "key": "lastDays"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "पिछले महीने की बिक्री": {
+  "rulesTool": "sales_report",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-11-01",
+   "to": "2026-11-30",
+   "key": "lastMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "best selling products this month": {
+  "rulesTool": "top_products",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "sabse zyada kya bikta hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "top 5 products": {
+  "rulesTool": "top_products",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": "17:00",
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "route wise sales this month": {
+  "rulesTool": "sales_report",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "distributor wise report for november": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "distributor performance report": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "which distributors order regularly": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "cancelled orders this month": {
+  "rulesTool": "cancel_order",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "delivery report for last week": {
+  "rulesTool": "sales_report",
+  "date": null,
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "t week",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-11-23",
+   "to": "2026-11-29",
+   "key": "lastWeek"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "short supply this month": {
+  "rulesTool": "sales_report",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "crate movement report": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "morning cycle summary": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "monthly order trend": {
+  "rulesTool": "sales_report",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "today's summary": {
+  "rulesTool": null,
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "aaj ka haal batao": {
+  "rulesTool": null,
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "dashboard dikhao": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "hboard dikhao",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "give me an overview": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "aaj ka business kaisa raha": {
+  "rulesTool": null,
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "आज का सारांश": {
+  "rulesTool": null,
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "what is my stock summary": {
+  "rulesTool": "stock_register",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "stock summary": {
+  "rulesTool": "stock_register",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "paneer ka stock kitna hai": {
+  "rulesTool": "stock_register",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "godown mein kitna maal hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "स्टॉक कितना है": {
+  "rulesTool": "stock_register",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "closing stock today": {
+  "rulesTool": "stock_register",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "window",
+  "draftLang": "en"
+ },
+ "goods received today": {
+  "rulesTool": "grn_list",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "aaj kitne truck aaye": {
+  "rulesTool": "grn_list",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "GRN list": {
+  "rulesTool": "grn_list",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "माल प्राप्ति दिखाओ": {
+  "rulesTool": "grn_list",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "what is outstanding and credit details": {
+  "rulesTool": "dues",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "outstanding and credit details": {
+  "rulesTool": "dues",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "who owes money": {
+  "rulesTool": "dues",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kiska bakaya hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "बकाया कितना है": {
+  "rulesTool": "dues",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "hi"
+ },
+ "total outstanding": {
+  "rulesTool": "dues",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "how much credit do distributors have": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "aaj kitna payment aaya": {
+  "rulesTool": null,
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "Govind ka bakaya kitna hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "Govind ka khata dikhao": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "statement of Shiv Shakti Dairy": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "Saryu Distributors ka hisab": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "गोविंद का खाता": {
+  "rulesTool": "dues",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "how many crates do distributors hold": {
+  "rulesTool": "distributors_list",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how many carates distributors hold": {
+  "rulesTool": "distributors_list",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "Govind ki dukano ke paas kitne crate hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "kitne crate hain",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kitne crate bahar hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "क्रेट कितने बाकी हैं": {
+  "rulesTool": "product_price",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "crate deposit kitna hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "what are the crate types": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how many retailers are there": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "Govind ki dukanein dikhao": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kitni dukaan hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "shops without location": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "रिटेलर कितने हैं": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "how many shops does Shiv Shakti have": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "what are the non delivery days?": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kal chhutti hai kya": {
+  "rulesTool": null,
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "छुट्टी के दिन कौन से हैं": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ },
+ "any holidays coming up": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "what are the delivery cycles": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "delivery kis time hoti hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "morning delivery ka time kya hai": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "what are the routes": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "list the routes": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kitne route hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "which documents does a distributor need": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "what units are products measured in": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "ured in",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "show the masters": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": "ters",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "show staff users and roles": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "staff users kaun kaun hain": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how many users are there": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "show recent activity": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "what changed recently": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "kisne kya badla aaj": {
+  "rulesTool": null,
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "which announcements were sent": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how do I place an order": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "how do I change an order after placing it?": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "order kaise badle": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "how does payment work": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "who can approve distributors": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "who can change routes": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how do I add a holiday": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "how to return crates": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "what happens if supply is short": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "ऑर्डर कैसे दें": {
+  "rulesTool": "orders_summary",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "hi"
+ },
+ "Confirm all submitted orders for tomorrow": {
+  "rulesTool": "confirm_orders",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "kal ke saare orders confirm karo": {
+  "rulesTool": "confirm_orders",
+  "date": "2026-12-02",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "cancel order AM261202-000003 because the distributor asked": {
+  "rulesTool": "cancel_order",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": "AM261202-000003",
+  "reason": "the distributor asked",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "keep ordering open for Shiv Shakti till 7 pm because the van broke down": {
+  "rulesTool": "keep_window_open",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": "19:00",
+  "orderNumber": null,
+  "reason": "the van broke down",
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "Govind ke liye window khula rakho": {
+  "rulesTool": "keep_window_open",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "window",
+  "draftLang": "en"
+ },
+ "toned milk 500 ml is out of stock today": {
+  "rulesTool": "product_availability",
+  "date": "2026-12-01",
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": true,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "today"
+  },
+  "wantsExcel": false,
+  "draftKind": "unavailable",
+  "draftLang": "en"
+ },
+ "mark paneer 200 g unavailable": {
+  "rulesTool": "product_availability",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": true,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "unavailable",
+  "draftLang": "en"
+ },
+ "Record a payment of ₹500 from Govind": {
+  "rulesTool": "record_payment",
+  "date": null,
+  "byDelivery": false,
+  "amount": 500,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "Govind se 5000 ka payment mila UPI se, darj karo": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "UPI",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "write a notice that tomorrow's delivery will be one hour late": {
+  "rulesTool": "draft_message",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "jin distributor ne order nahi lagaya hai unke liye soochna likhen": {
+  "rulesTool": "draft_message",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "write an order reminder to Shiv Shakti": {
+  "rulesTool": "draft_message",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "en"
+ },
+ "suchna likho ki kal delivery late hogi": {
+  "rulesTool": "draft_message",
+  "date": "2026-12-02",
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-02",
+   "to": "2026-12-02",
+   "key": "day"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "जिन्होंने ऑर्डर नहीं किया उनके लिए सूचना लिखें": {
+  "rulesTool": "draft_message",
+  "date": null,
+  "byDelivery": true,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "order",
+  "draftLang": "hi"
+ },
+ "payment reminder likho Govind ke liye": {
+  "rulesTool": "draft_message",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": "payment",
+  "draftLang": "en"
+ },
+ "what can you do": {
+  "rulesTool": "help",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "hello": {
+  "rulesTool": "help",
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "madad": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "thank you": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "bahut achhe": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "en"
+ },
+ "धन्यवाद": {
+  "rulesTool": null,
+  "date": null,
+  "byDelivery": false,
+  "amount": null,
+  "time": null,
+  "orderNumber": null,
+  "reason": null,
+  "paymentMode": "CASH",
+  "marksUnavailable": false,
+  "period": {
+   "from": "2026-12-01",
+   "to": "2026-12-01",
+   "key": "thisMonth"
+  },
+  "wantsExcel": false,
+  "draftKind": null,
+  "draftLang": "hi"
+ }
+}

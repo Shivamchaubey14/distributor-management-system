@@ -1,0 +1,306 @@
+{
+  "about": "Every kind of question staff may ask the assistant, with the tool that must answer it. English, Hindi and Hinglish (Hindi in Latin letters). The routing test (tests/test_question_bank.py) runs all of them; docs/ASSISTANT_QUESTIONS.md is made from this file (scripts/question_doc.py). Add a question here whenever one is answered wrongly.",
+  "modules": [
+    {
+      "module": "Orders: how many, which, value",
+      "questions": [
+        ["How many orders for tomorrow?", "orders_summary"],
+        ["how many orders today", "orders_summary"],
+        ["show today's orders", "orders_summary"],
+        ["list of orders for 5 December", "orders_summary"],
+        ["what is the total order value today", "orders_summary"],
+        ["aaj ke orders kitne hain", "orders_summary"],
+        ["kal ke order dikhao", "orders_summary"],
+        ["kal ke orders ki list do", "orders_summary"],
+        ["आज कितने ऑर्डर आए", "orders_summary"],
+        ["कल के ऑर्डर दिखाओ", "orders_summary"],
+        ["Govind ke aaj ke order dikhao", "orders_summary"],
+        ["orders of Shiv Shakti Dairy for tomorrow", "orders_summary"],
+        ["how many orders were delivered yesterday", "orders_summary", "DELIVERED"],
+        ["kitne orders confirm hue aaj", "orders_summary", "CONFIRMED"],
+        ["which orders are still pending", "orders_summary", "SUBMITTED"],
+        ["dispatched orders today", "orders_summary", "DISPATCHED"],
+        ["aaj kitne order cancel hue", "orders_summary", "CANCELLED"],
+        ["rejected orders for tomorrow", "orders_summary", "REJECTED"],
+        ["kitne order deliver ho gaye", "orders_summary", "DELIVERED"],
+        ["रद्द हुए ऑर्डर कितने हैं", "orders_summary", "CANCELLED"]
+      ]
+    },
+    {
+      "module": "One order",
+      "questions": [
+        ["What is the status of AM261202-000004?", "order_status"],
+        ["AM261202-000001 kahan tak pahuncha", "order_status"],
+        ["show order AM261201-000003", "order_status"],
+        ["AM261202-000002 का स्टेटस क्या है", "order_status"]
+      ]
+    },
+    {
+      "module": "Demand and dispatch sheet",
+      "questions": [
+        ["demand sheet for tomorrow", "demand_sheet"],
+        ["loading sheet for tomorrow", "demand_sheet"],
+        ["30 november ka dispatch sheet dijiye", "demand_sheet"],
+        ["kal kitna maal bhejna hai", "demand_sheet"],
+        ["kal ki demand batao", "demand_sheet"],
+        ["कल की डिमांड शीट दिखाओ", "demand_sheet"],
+        ["how much of each product is ordered for tomorrow", "demand_sheet"],
+        ["kal kitna paneer bhejna hai", "demand_sheet"]
+      ]
+    },
+    {
+      "module": "Who has (not) ordered",
+      "questions": [
+        ["Who has not ordered yet?", "not_ordered"],
+        ["kisne abhi tak order nahi kiya", "not_ordered"],
+        ["किसने ऑर्डर नहीं किया", "not_ordered"],
+        ["jin distributor ne order nahi lagaya hai unki list do", "not_ordered"],
+        ["which distributors are yet to order for tomorrow", "not_ordered"],
+        ["kitne distributors ne aaj order kiya", "order_windows"],
+        ["how many distributors have ordered for tomorrow", "order_windows"]
+      ]
+    },
+    {
+      "module": "Ordering window and cutoff",
+      "questions": [
+        ["is the ordering window open", "order_windows"],
+        ["kya ordering window abhi khula hai", "order_windows"],
+        ["when does ordering close today", "order_windows"],
+        ["order kab tak le sakte hain aaj", "order_windows"],
+        ["for whom was ordering kept open", "order_windows"],
+        ["ऑर्डर विंडो कब बंद होगी", "order_windows"],
+        ["what is the order window", "app_guide"],
+        ["what is the cutoff", "app_guide"]
+      ]
+    },
+    {
+      "module": "Distributors",
+      "questions": [
+        ["how many distributors are there", "distributors_list"],
+        ["list all distributors", "distributors_list"],
+        ["kitne vitarak hain", "distributors_list"],
+        ["वितरकों की सूची दिखाओ", "distributors_list"],
+        ["active distributors", "distributors_list", "ACTIVE"],
+        ["which distributors are suspended", "distributors_list", "SUSPENDED"],
+        ["distributors on route Ayodhya - 01", "distributors_list"],
+        ["Govind ka mobile number kya hai", "distributor_details"],
+        ["Shiv Shakti Dairy kis route par hai", "distributor_details"],
+        ["details of Saryu Distributors", "distributor_details"],
+        ["Govind Kumar Traders ki jankari do", "distributor_details"],
+        ["गोविंद का मोबाइल नंबर", "distributor_details"]
+      ]
+    },
+    {
+      "module": "New applications",
+      "questions": [
+        ["any new distributor applications?", "pending_registrations"],
+        ["koi naya distributor apply kiya hai?", "pending_registrations"],
+        ["pending registrations", "pending_registrations"],
+        ["how many applications are waiting for approval", "pending_registrations"],
+        ["नए आवेदन कितने हैं", "pending_registrations"],
+        ["explain registrations", "app_guide"]
+      ]
+    },
+    {
+      "module": "Products and catalogue",
+      "questions": [
+        ["humare paas kul kitne utpaad hain", "products_list"],
+        ["how products are there. to choose while giving an order", "products_list"],
+        ["how many products are there", "products_list"],
+        ["list all products", "products_list"],
+        ["कुल कितने उत्पाद हैं", "products_list"],
+        ["kaun kaun se products hain", "products_list"],
+        ["paneer products kaun se hain", "products_list"],
+        ["which products are unavailable", "products_list"],
+        ["kaun sa product abhi available nahi hai", "products_list"],
+        ["show the catalogue", "products_list"],
+        ["how many items can a distributor order", "products_list"],
+        ["dahi ke kitne product hain", "products_list"],
+        ["categories kitni hain", "categories"],
+        ["what are the product categories", "categories"],
+        ["श्रेणियाँ दिखाओ", "categories"]
+      ]
+    },
+    {
+      "module": "Prices",
+      "questions": [
+        ["what's the rate of paneer?", "product_price"],
+        ["toned milk ka daam kya hai", "product_price"],
+        ["paneer ka rate kya hai", "product_price"],
+        ["दूध की कीमत क्या है", "product_price"],
+        ["MRP of full cream milk 500 ml", "product_price"],
+        ["price of curd 200 g", "product_price"]
+      ]
+    },
+    {
+      "module": "Sales, best sellers and reports",
+      "questions": [
+        ["sales this week", "sales_report"],
+        ["is mahine ki bikri kitni hui", "sales_report"],
+        ["revenue for the last 30 days", "sales_report"],
+        ["पिछले महीने की बिक्री", "sales_report"],
+        ["best selling products this month", "top_products"],
+        ["sabse zyada kya bikta hai", "top_products"],
+        ["top 5 products", "top_products"],
+        ["route wise sales this month", "run_report"],
+        ["distributor wise report for november", "run_report"],
+        ["distributor performance report", "run_report"],
+        ["which distributors order regularly", "run_report"],
+        ["cancelled orders this month", "run_report"],
+        ["delivery report for last week", "run_report"],
+        ["short supply this month", "run_report"],
+        ["crate movement report", "run_report"],
+        ["morning cycle summary", "run_report"],
+        ["monthly order trend", "run_report"]
+      ]
+    },
+    {
+      "module": "Today at a glance",
+      "questions": [
+        ["today's summary", "dashboard_today"],
+        ["aaj ka haal batao", "dashboard_today"],
+        ["dashboard dikhao", "dashboard_today"],
+        ["give me an overview", "dashboard_today"],
+        ["aaj ka business kaisa raha", "dashboard_today"],
+        ["आज का सारांश", "dashboard_today"]
+      ]
+    },
+    {
+      "module": "Stock and goods received",
+      "questions": [
+        ["what is my stock summary", "stock_register"],
+        ["stock summary", "stock_register"],
+        ["paneer ka stock kitna hai", "stock_register"],
+        ["godown mein kitna maal hai", "stock_register"],
+        ["स्टॉक कितना है", "stock_register"],
+        ["closing stock today", "stock_register"],
+        ["goods received today", "grn_list"],
+        ["aaj kitne truck aaye", "grn_list"],
+        ["GRN list", "grn_list"],
+        ["माल प्राप्ति दिखाओ", "grn_list"]
+      ]
+    },
+    {
+      "module": "Money: outstanding, credit, accounts",
+      "questions": [
+        ["what is outstanding and credit details", "dues"],
+        ["outstanding and credit details", "dues"],
+        ["who owes money", "dues"],
+        ["kiska bakaya hai", "dues"],
+        ["बकाया कितना है", "dues"],
+        ["total outstanding", "dues"],
+        ["how much credit do distributors have", "dues"],
+        ["aaj kitna payment aaya", "dues"],
+        ["Govind ka bakaya kitna hai", "dues"],
+        ["Govind ka khata dikhao", "distributor_account"],
+        ["statement of Shiv Shakti Dairy", "distributor_account"],
+        ["Saryu Distributors ka hisab", "distributor_account"],
+        ["गोविंद का खाता", "distributor_account"]
+      ]
+    },
+    {
+      "module": "Crates",
+      "questions": [
+        ["how many crates do distributors hold", "crates"],
+        ["how many carates distributors hold", "crates"],
+        ["Govind ki dukano ke paas kitne crate hain", "crates"],
+        ["kitne crate bahar hain", "crates"],
+        ["क्रेट कितने बाकी हैं", "crates"],
+        ["crate deposit kitna hai", "masters_info"],
+        ["what are the crate types", "masters_info"]
+      ]
+    },
+    {
+      "module": "Retailers (shops)",
+      "questions": [
+        ["how many retailers are there", "retailers"],
+        ["Govind ki dukanein dikhao", "retailers"],
+        ["kitni dukaan hain", "retailers"],
+        ["shops without location", "retailers"],
+        ["रिटेलर कितने हैं", "retailers"],
+        ["how many shops does Shiv Shakti have", "retailers"]
+      ]
+    },
+    {
+      "module": "Set-up: cycles, holidays, routes, masters",
+      "questions": [
+        ["what are the non delivery days?", "non_delivery_days"],
+        ["kal chhutti hai kya", "non_delivery_days"],
+        ["छुट्टी के दिन कौन से हैं", "non_delivery_days"],
+        ["any holidays coming up", "non_delivery_days"],
+        ["what are the delivery cycles", "delivery_cycles"],
+        ["delivery kis time hoti hai", "delivery_cycles"],
+        ["morning delivery ka time kya hai", "delivery_cycles"],
+        ["what are the routes", "routes"],
+        ["list the routes", "routes"],
+        ["kitne route hain", "routes"],
+        ["which documents does a distributor need", "masters_info"],
+        ["what units are products measured in", "masters_info"],
+        ["show the masters", "masters_info"]
+      ]
+    },
+    {
+      "module": "Staff, history and announcements",
+      "questions": [
+        ["show staff users and roles", "staff_users"],
+        ["staff users kaun kaun hain", "staff_users"],
+        ["how many users are there", "staff_users"],
+        ["show recent activity", "recent_changes"],
+        ["what changed recently", "recent_changes"],
+        ["kisne kya badla aaj", "recent_changes"],
+        ["which announcements were sent", "announcements"]
+      ]
+    },
+    {
+      "module": "How the system works",
+      "questions": [
+        ["how do I place an order", "app_guide"],
+        ["how do I change an order after placing it?", "app_guide"],
+        ["order kaise badle", "app_guide"],
+        ["how does payment work", "app_guide"],
+        ["who can approve distributors", "app_guide"],
+        ["who can change routes", "app_guide"],
+        ["how do I add a holiday", "app_guide"],
+        ["how to return crates", "app_guide"],
+        ["what happens if supply is short", "app_guide"],
+        ["ऑर्डर कैसे दें", "app_guide"]
+      ]
+    },
+    {
+      "module": "Changes (always asked to confirm)",
+      "questions": [
+        ["Confirm all submitted orders for tomorrow", "confirm_orders"],
+        ["kal ke saare orders confirm karo", "confirm_orders"],
+        ["cancel order AM261202-000003 because the distributor asked", "cancel_order"],
+        ["keep ordering open for Shiv Shakti till 7 pm because the van broke down", "keep_window_open"],
+        ["Govind ke liye window khula rakho", "keep_window_open"],
+        ["toned milk 500 ml is out of stock today", "product_availability"],
+        ["mark paneer 200 g unavailable", "product_availability"],
+        ["Record a payment of ₹500 from Govind", "record_payment"],
+        ["Govind se 5000 ka payment mila UPI se, darj karo", "record_payment"]
+      ]
+    },
+    {
+      "module": "Messages",
+      "questions": [
+        ["write a notice that tomorrow's delivery will be one hour late", "draft_message"],
+        ["jin distributor ne order nahi lagaya hai unke liye soochna likhen", "draft_message"],
+        ["write an order reminder to Shiv Shakti", "draft_message"],
+        ["suchna likho ki kal delivery late hogi", "draft_message"],
+        ["जिन्होंने ऑर्डर नहीं किया उनके लिए सूचना लिखें", "draft_message"],
+        ["payment reminder likho Govind ke liye", "draft_message"]
+      ]
+    },
+    {
+      "module": "Greetings and help",
+      "questions": [
+        ["what can you do", "help"],
+        ["hello", "small_talk"],
+        ["madad", "help"],
+        ["thank you", "small_talk"],
+        ["bahut achhe", "small_talk"],
+        ["धन्यवाद", "small_talk"]
+      ]
+    }
+  ]
+}
