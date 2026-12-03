@@ -1,0 +1,110 @@
+{
+  "title": "System health",
+  "description": "Every part of the system, checked every 15 seconds. When something goes down you are told at once, here, in your inbox and on your phone.",
+  "live": "Live",
+  "reconnecting": "Reconnecting…",
+  "checkNow": "Check now",
+  "checkedAt": "Checked at {{time}}",
+  "overall": {
+    "UP": "All systems working",
+    "DEGRADED": "Some parts have a problem",
+    "DOWN": "Something is down",
+    "NOT_CONFIGURED": "All systems working"
+  },
+  "status": {
+    "UP": "Up",
+    "DEGRADED": "Problem",
+    "DOWN": "Down",
+    "NOT_CONFIGURED": "Not set up"
+  },
+  "components": {
+    "api": "API",
+    "database": "Database",
+    "redis": "Redis (shared cache and limits)",
+    "worker": "Background worker",
+    "outbox": "Notification queue",
+    "ai": "AI assistant",
+    "payments": "Payments",
+    "push": "Push notifications",
+    "sms": "SMS",
+    "storage": "File storage",
+    "pdf": "PDF reports"
+  },
+  "hints": {
+    "api": "Answers every request from the web and the phone app.",
+    "database": "Orders, accounts and everything else is stored here.",
+    "redis": "Shared sign-in limits and caches between API servers.",
+    "worker": "Sends notifications and prepares large exports.",
+    "outbox": "Notifications and exports waiting to be sent.",
+    "ai": "The assistant service and its language model.",
+    "payments": "Taking UPI payments for orders.",
+    "push": "Notifications to phones.",
+    "sms": "One-time codes for signing in.",
+    "storage": "Documents, photos and report files.",
+    "pdf": "Printing report PDFs in English and Hindi."
+  },
+  "figures": {
+    "uptimeSeconds": "Running for",
+    "secondsSinceHeartbeat": "Last heartbeat",
+    "waiting": "Waiting",
+    "oldestSeconds": "Oldest waiting",
+    "failedLastHour": "Failed (last hour)",
+    "errorsLastHour": "Errors (last hour)",
+    "latency": "Response time"
+  },
+  "latency": "{{ms}} ms",
+  "incidents": {
+    "open": "Open incidents",
+    "noneOpen": "No open incidents. Everything that is set up is working.",
+    "recent": "Incident history (7 days)",
+    "noneRecent": "No incidents in the last 7 days.",
+    "since": "Since {{time}}",
+    "lasted": "Lasted {{duration}}"
+  },
+  "errors": {
+    "title": "Errors",
+    "description": "The same error from the same place is grouped into one issue, with how often it happened.",
+    "lastHour_one": "{{count}} issue seen in the last hour",
+    "lastHour_other": "{{count}} issues seen in the last hour",
+    "none": "No errors recorded.",
+    "showResolved": "Show resolved",
+    "source": "Where",
+    "message": "Error",
+    "count": "Times",
+    "lastSeen": "Last seen",
+    "firstSeen": "First seen {{time}}",
+    "location": "At",
+    "requestId": "Request id",
+    "stack": "Stack trace",
+    "resolve": "Mark resolved",
+    "resolved": "Resolved",
+    "resolvedToast": "Marked resolved. It reopens if it happens again.",
+    "sources": {
+      "API": "API",
+      "WORKER": "Worker",
+      "WEB": "Web",
+      "MOBILE": "Phone app",
+      "AI": "AI"
+    }
+  },
+  "alerts": {
+    "down": "{{name}} is down",
+    "degraded": "{{name}} has a problem",
+    "recovered": "{{name}} is working again",
+    "newError": "New error ({{source}})",
+    "view": "View",
+    "banner_one": "{{count}} part of the system has a problem",
+    "banner_other": "{{count}} parts of the system have a problem",
+    "apiUnreachable": "The API cannot be reached. Changes cannot be saved until it is back.",
+    "openPage": "System health"
+  },
+  "duration": {
+    "seconds": "{{count}} s",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{count}} h {{minutes}} min",
+    "hours_other": "{{count}} h {{minutes}} min",
+    "days_one": "{{count}} day {{hours}} h",
+    "days_other": "{{count}} days {{hours}} h"
+  }
+}
