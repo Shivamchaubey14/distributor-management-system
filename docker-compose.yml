@@ -1,0 +1,75 @@
+# Local development services (ARCHITECTURE §11, "lean" for an 8 GB laptop).
+#
+#   docker compose up -d                 Redis (queues, rate limits, OTP throttle)
+#   docker compose --profile uploads up -d   + MinIO (images, documents, exports)
+#   docker compose --profile mysql up -d     + MySQL 8 in Docker, if not using a local server
+#
+# The API uses the local MySQL 8 server by default (DATABASE_URL in apps/api/.env).
+name: dms
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    command:
+      [
+        'redis-server',
+        '--maxmemory',
+        '64mb',
+        '--maxmemory-policy',
+        'noeviction',
+        '--appendonly',
+        'yes',
+      ]
+    # 6379 is taken on this machine.
+    ports: ['127.0.0.1:6380:6379']
+    volumes: ['redis-data:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    profiles: ['uploads']
+    command: ['server', '/data', '--console-address', ':9001']
+    environment:
+      MINIO_ROOT_USER: dms-local
+      MINIO_ROOT_PASSWORD: dms-local-secret
+    ports: ['127.0.0.1:9000:9000', '127.0.0.1:9001:9001']
+    volumes: ['minio-data:/data']
+    healthcheck:
+      test: ['CMD', 'mc', 'ready', 'local']
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    profiles: ['mysql']
+    command:
+      - --innodb-buffer-pool-size=256M
+      - --performance-schema=OFF
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    environment:
+      MYSQL_DATABASE: dms
+      MYSQL_USER: dms
+      MYSQL_PASSWORD: dms-local
+      MYSQL_ROOT_PASSWORD: dms-local-root
+    # 3306 is the local MySQL server.
+    ports: ['127.0.0.1:3307:3306']
+    volumes: ['mysql-data:/var/lib/mysql']
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-pdms-local-root']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  minio-data:
+  mysql-data:
